@@ -128,7 +128,17 @@ Este es un **prototipo funcional** sin backend real:
 
 ## 🔗 Demo en Vivo
 
-[Ver demo en GitHub Pages](#) *(configurar después del push)*
+**[Ver demo en vivo →](https://s2-n-o-n-s2.github.io/lumen-prototipo/)**
+
+Abre `index.html` y explora:
+- Catálogo de productos públicos
+- Sistema de administración (usa las credenciales de prueba)
+- Panel de cliente
+
+## 🔗 Enlaces
+
+- **Repositorio:** https://github.com/S2-N-O-N-S2/lumen-prototipo
+- **Demo en vivo:** https://s2-n-o-n-s2.github.io/lumen-prototipo/
 
 ## 👨‍💻 Desarrollo
 
