@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/svg+xml" href="imagenes/favicon.svg" />
+    <title>Lumen — Papelería y diseño en Coacalco</title>
+    <meta name="description" content="Papelería y diseño en Coacalco: agendas, stickers, sets, escritura y artículos de temporada, con productos personalizados. Pide en línea o por Instagram y WhatsApp y recoge en tienda." />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Lumen — Papelería y diseño en Coacalco" />
+    <meta property="og:description" content="Papelería y diseño en Coacalco: agendas, stickers, sets, escritura y artículos de temporada, con productos personalizados. Pide en línea o por Instagram y WhatsApp y recoge en tienda." />
+    <meta property="og:image" content="imagenes/ag-001.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:wght@600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/estilos.css" />
+  </head>
+  <body data-view="home">
+    <!-- Hero con animación de mar: degradado de mar + 3 capas de olas SVG
+         animadas con CSS (distinta velocidad y opacidad) + burbujas. -->
+    <section class="hero" id="inicio">
+      <div class="hero-content">
+        <div class="wordmark hero-wordmark">Lumen<span class="dot">.</span></div>
+        <h1>Papelería y diseño en Coacalco</h1>
+        <p>Artículos de diseño y productos personalizados: agendas, stickers, sets y temporada. Pide por Instagram o WhatsApp de la tienda.</p>
+        <div class="hero-actions">
+          <a class="btn primary" href="paginas/publicas/productos.html">Ver productos</a>
+          <a class="btn hero-ghost" href="paginas/acceso/acceso.html">Entrar al sistema</a>
+        </div>
+        <div class="hero-img">
+          <img src="imagenes/hero.svg" alt="Ilustración de la papelería Lumen: agendas, stickers, washi tape y una pluma sobre una ola de mar" width="1200" height="600" />
+        </div>
+      </div>
+      <div class="bubbles" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="waves" aria-hidden="true">
+        <div class="wave w1"></div>
+        <div class="wave w2"></div>
+        <div class="wave w3"></div>
+      </div>
+    </section>
+    <main class="home-main" id="contenido">
+      <section id="clientWelcome" class="welcome-strip" hidden></section>
+      <section class="home-section">
+        <h2>La tienda</h2>
+        <p class="section-sub">Todo lo de Lumen, en su lugar: el catálogo, los modelos, quiénes somos y cómo se maneja un pedido.</p>
+        <div class="cat-strip">
+          <a href="paginas/publicas/modelos.html#modelo-agendas"><img src="imagenes/cat-agendas.svg" alt="Ilustración de una agenda con portada floral" width="600" height="400" loading="lazy" /><span class="cs-body"><strong>Agendas</strong><span>3 modelos</span></span></a>
+          <a href="paginas/publicas/modelos.html#modelo-stickers"><img src="imagenes/cat-stickers.svg" alt="Ilustración de una hoja de stickers" width="600" height="400" loading="lazy" /><span class="cs-body"><strong>Stickers</strong><span>3 modelos</span></span></a>
+          <a href="paginas/publicas/modelos.html#modelo-sets"><img src="imagenes/cat-sets.svg" alt="Ilustración de un set de papelería" width="600" height="400" loading="lazy" /><span class="cs-body"><strong>Sets</strong><span>3 modelos</span></span></a>
+          <a href="paginas/publicas/modelos.html#modelo-temporada"><img src="imagenes/cat-temporada.svg" alt="Ilustración de rollos de washi tape con flores" width="600" height="400" loading="lazy" /><span class="cs-body"><strong>Temporada</strong><span>3 modelos</span></span></a>
+          <a href="paginas/publicas/modelos.html#modelo-escritura"><img src="imagenes/cat-escritura.svg" alt="Ilustración de plumas de gel en tonos pastel" width="600" height="400" loading="lazy" /><span class="cs-body"><strong>Escritura</strong><span>3 modelos</span></span></a>
+        </div>
+      </section>
+      <section class="home-section">
+        <h2>Cómo pedir</h2>
+        <p class="section-sub">Pedir en Lumen es así de sencillo.</p>
+        <div class="steps-grid">
+          <div class="card step-card"><span class="step-n">1</span><h3>Elige tu producto</h3><p>Explora el catálogo: agendas, stickers, sets, escritura y temporada, con su precio y si se puede personalizar.</p></div>
+          <div class="card step-card"><span class="step-n">2</span><h3>Agrégalo al carrito</h3><p>Agrega los productos que quieras a tu carrito y confirma tu pedido, o escríbenos por Instagram o WhatsApp de la tienda.</p></div>
+          <div class="card step-card"><span class="step-n">3</span><h3>Recibe tu pedido</h3><p>Te avisamos por tu red social de contacto cuando tu pedido está listo. Los pagos y anticipos se reciben en tienda.</p></div>
+        </div>
+        <div style="margin-top:18px"><a class="btn primary" href="paginas/publicas/como-lo-manejamos.html">Ver cómo lo manejamos</a></div>
+      </section>
+      <section class="home-section">
+        <h2>Explora Lumen</h2>
+        <p class="section-sub">Cada apartado de la tienda, en su página.</p>
+        <div class="landing-grid">
+          <a class="card landing-card" href="paginas/publicas/productos.html"><h3>Productos</h3><p>Los 15 productos del catálogo: agendas, stickers, sets, escritura y temporada, con su precio y si se pueden personalizar.</p><span class="go">Ver productos →</span></a>
+          <a class="card landing-card" href="paginas/publicas/modelos.html"><h3>Modelos</h3><p>Nuestros modelos por categoría: Agendas, Stickers, Sets, Temporada y Escritura, con su precio.</p><span class="go">Ver modelos →</span></a>
+          <a class="card landing-card" href="paginas/publicas/nosotros.html"><h3>Nosotros</h3><p>Lumen es una papelería en Coacalco: dónde estamos, qué vendemos y quién te atiende.</p><span class="go">Conócenos →</span></a>
+          <a class="card landing-card" href="paginas/publicas/como-lo-manejamos.html"><h3>Cómo lo manejamos</h3><p>Pide por Instagram o WhatsApp y sigue tu pedido: recibido, en diseño, aprobado, en producción, listo y entregado.</p><span class="go">Cómo pedir →</span></a>
+        </div>
+      </section>
+    </main>
+
+    <script src="js/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/svg+xml" href="../../imagenes/favicon.svg" />
+    <title>Lumen — Iniciar sesión</title>
+    <meta name="description" content="Entra al sistema de Lumen con tu cuenta: administradora, empleado o cliente." />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Lumen — Iniciar sesión" />
+    <meta property="og:description" content="Entra al sistema de Lumen con tu cuenta: administradora, empleado o cliente." />
+    <meta property="og:image" content="../../imagenes/ag-001.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:wght@600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../../css/estilos.css" />
+  </head>
+  <body data-view="acceso">
+    <section id="loginView">
+      <div class="auth-wrap">
+        <div class="auth-brand">
+          <a class="wordmark" id="authLogo" href="../../index.html">Lumen<span class="dot">.</span></a>
+          <img src="../../imagenes/hero.svg" alt="Ilustración de la papelería Lumen: agendas, stickers, washi tape y una pluma sobre una ola de mar" width="1200" height="600" />
+          <p>Catálogo, inventario, clientes, pedidos y reportes en un solo lugar.</p>
+          <p>Agendas, stickers, sets y productos personalizados.</p>
+          <p>Av. José López Portillo 338, Coacalco, Estado de México.</p>
+        </div>
+        <div class="auth-form">
+          <form class="login-card" id="loginForm">
+            <h1 class="auth-title">Iniciar sesión</h1>
+            <p class="sub">Entra con tu cuenta: administradora, empleado o cliente.</p>
+            <div class="form-error" id="formError" role="alert"></div>
+            <div class="field">
+              <label for="loginEmail">Correo electrónico</label>
+              <input id="loginEmail" type="email" value="ana.reyes@lumen.mx" autocomplete="username" />
+            </div>
+            <div class="field">
+              <label for="loginPass">Contraseña</label>
+              <span class="pass-wrap"><input id="loginPass" type="password" value="lumen2026" autocomplete="current-password" /><button class="pass-toggle" type="button" aria-label="Mostrar contraseña" aria-pressed="false" onclick="togglePassVisibility(this, 'loginPass')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z" /><circle cx="12" cy="12" r="3" /><line class="eye-off" x1="4" y1="4" x2="20" y2="20" /></svg></button></span>
+            </div>
+            <div class="field">
+              <label for="loginRole">Entrar como</label>
+              <select id="loginRole" onchange="prefillLogin(this.value)">
+                <option value="admin">Administradora — Ana Patricia Reyes Molina</option>
+                <option value="empleado">Empleado</option>
+                <option value="cliente">Cliente / Usuario</option>
+              </select>
+            </div>
+            <button class="btn primary" type="submit">Iniciar sesión</button>
+            <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 16px;margin-top:14px">
+              <a class="linklike" href="registro.html">Registrarse (solo clientes)</a>
+              <a class="linklike" href="recuperar.html">¿Olvidaste tu contraseña?</a>
+            </div>
+            <details class="demo-accounts"><summary>Ver cuentas de prueba</summary>
+              <ul>
+                <li>Administradora — ana.reyes@lumen.mx / lumen2026</li>
+                <li>Empleado — empleado@lumen.mx / empleado2026</li>
+                <li>Cliente — mariana.lopez@ejemplo.com / cliente2026</li>
+              </ul>
+            </details>
+            <a class="linklike" href="../../index.html">← Volver al inicio</a>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <script src="../../js/app.js"></script>
+  </body>
+</html>

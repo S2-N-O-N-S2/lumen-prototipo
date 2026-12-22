@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="600" viewBox="0 0 1200 600" role="img">
+  <title>Escena de papelería Lumen: agendas apiladas, stickers, rollos de washi tape y una pluma sobre una ola de mar</title>
+  <rect width="1200" height="600" fill="#EEF1F6"/>
+  <circle cx="1020" cy="110" r="70" fill="#D7E5F5"/>
+  <circle cx="180" cy="90" r="34" fill="#B9CDEB"/>
+  <circle cx="240" cy="60" r="18" fill="#C9D9F2"/>
+  <circle cx="1120" cy="220" r="22" fill="#9DBDEA"/>
+  <!-- washi tape rolls -->
+  <g>
+    <ellipse cx="880" cy="330" rx="95" ry="34" fill="#4472C4" opacity="0.25"/>
+    <rect x="800" y="250" width="160" height="86" rx="18" fill="#B9CDEB"/>
+    <ellipse cx="800" cy="293" rx="26" ry="43" fill="#EEF1F6"/>
+    <ellipse cx="800" cy="293" rx="12" ry="22" fill="#B9CDEB"/>
+    <circle cx="850" cy="280" r="10" fill="#EEF1F6"/>
+    <circle cx="905" cy="300" r="12" fill="#EEF1F6"/>
+    <circle cx="880" cy="325" r="8" fill="#EEF1F6"/>
+    <rect x="800" y="370" width="160" height="86" rx="18" fill="#9DBDEA"/>
+    <ellipse cx="800" cy="413" rx="26" ry="43" fill="#EEF1F6"/>
+    <ellipse cx="800" cy="413" rx="12" ry="22" fill="#9DBDEA"/>
+    <path d="M850 395 l6 12 13 2 -9 9 2 13 -12 -6 -12 6 2 -13 -9 -9 13 -2 z" fill="#EEF1F6"/>
+    <path d="M910 405 l5 10 11 2 -8 8 2 11 -10 -5 -10 5 2 -11 -8 -8 11 -2 z" fill="#EEF1F6"/>
+  </g>
+  <!-- stacked notebooks / agendas -->
+  <g>
+    <ellipse cx="430" cy="470" rx="250" ry="26" fill="#16324A" opacity="0.12"/>
+    <rect x="270" y="400" width="330" height="58" rx="10" fill="#C9D9F2"/>
+    <rect x="270" y="400" width="330" height="58" rx="10" fill="none" stroke="#16324A" stroke-width="3" opacity="0.25"/>
+    <rect x="300" y="418" width="120" height="14" rx="7" fill="#EEF1F6"/>
+    <rect x="290" y="348" width="300" height="56" rx="10" fill="#B9CDEB"/>
+    <circle cx="330" cy="376" r="14" fill="#EEF1F6"/>
+    <circle cx="370" cy="376" r="14" fill="#D7E5F5"/>
+    <circle cx="410" cy="376" r="14" fill="#9DBDEA"/>
+    <rect x="310" y="292" width="270" height="58" rx="10" fill="#4472C4"/>
+    <rect x="340" y="312" width="140" height="14" rx="7" fill="#EEF1F6"/>
+    <rect x="330" y="236" width="230" height="58" rx="10" fill="#D7E5F5"/>
+    <path d="M370 258 c6 -10 20 -10 22 2 c2 10 -8 18 -22 26 c-14 -8 -24 -16 -22 -26 c2 -12 16 -12 22 -2 z" fill="#B9CDEB"/>
+    <path d="M470 258 c6 -10 20 -10 22 2 c2 10 -8 18 -22 26 c-14 -8 -24 -16 -22 -26 c2 -12 16 -12 22 -2 z" fill="#B9CDEB"/>
+    <circle cx="520" cy="262" r="10" fill="#EEF1F6"/>
+  </g>
+  <!-- stickers floating -->
+  <g>
+    <path d="M700 180 l14 28 31 4 -22 22 5 31 -28 -15 -28 15 5 -31 -22 -22 31 -4 z" fill="#D7E5F5" stroke="#16324A" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M170 250 c8 -14 28 -14 30 3 c2 14 -11 24 -30 34 c-19 -10 -32 -20 -30 -34 c2 -17 22 -17 30 -3 z" fill="#B9CDEB" stroke="#16324A" stroke-width="3" stroke-linejoin="round"/>
+    <circle cx="1030" cy="420" r="26" fill="#E4EDFB" stroke="#16324A" stroke-width="3"/>
+    <circle cx="1021" cy="414" r="4" fill="#16324A"/>
+    <circle cx="1039" cy="414" r="4" fill="#16324A"/>
+    <path d="M1020 426 q10 8 20 0" fill="none" stroke="#16324A" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <!-- pen -->
+  <g transform="rotate(18 180 420)">
+    <rect x="120" y="400" width="180" height="26" rx="13" fill="#4472C4"/>
+    <rect x="120" y="400" width="40" height="26" rx="13" fill="#16324A"/>
+    <path d="M300 400 L330 413 L300 426 Z" fill="#D7E5F5"/>
+    <circle cx="140" cy="413" r="6" fill="#EEF1F6"/>
+  </g>
+  <!-- wave at bottom -->
+  <path d="M0 500 Q 150 460 300 500 T 600 500 T 900 500 T 1200 500 L1200 600 L0 600 Z" fill="#4472C4" opacity="0.85"/>
+  <path d="M0 530 Q 150 495 300 530 T 600 530 T 900 530 T 1200 530 L1200 600 L0 600 Z" fill="#16324A" opacity="0.55"/>
+  <path d="M0 560 Q 150 530 300 560 T 600 560 T 900 560 T 1200 560 L1200 600 L0 600 Z" fill="#9DBDEA" opacity="0.7"/>
+</svg>

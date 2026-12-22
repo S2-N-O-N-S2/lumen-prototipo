@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400" viewBox="0 0 600 400" role="img">
+  <title>Rollos de washi tape con flores</title>
+  <rect width="600" height="400" fill="#EEF1F6"/>
+  <circle cx="80" cy="70" r="24" fill="#C9D9F2"/>
+  <circle cx="520" cy="330" r="26" fill="#D7E5F5"/>
+  <ellipse cx="300" cy="352" rx="180" ry="14" fill="#16324A" opacity="0.12"/>
+  <!-- roll 1: pink floral -->
+  <g>
+    <rect x="120" y="110" width="110" height="180" rx="20" fill="#B9CDEB" stroke="#16324A" stroke-width="3"/>
+    <ellipse cx="175" cy="110" rx="55" ry="16" fill="#EEF1F6" stroke="#16324A" stroke-width="3"/>
+    <ellipse cx="175" cy="110" rx="24" ry="7" fill="#B9CDEB"/>
+    <circle cx="155" cy="160" r="12" fill="#EEF1F6"/>
+    <circle cx="155" cy="160" r="5" fill="#D7E5F5"/>
+    <circle cx="195" cy="210" r="12" fill="#EEF1F6"/>
+    <circle cx="195" cy="210" r="5" fill="#D7E5F5"/>
+    <circle cx="160" cy="255" r="10" fill="#EEF1F6"/>
+    <circle cx="160" cy="255" r="4" fill="#D7E5F5"/>
+  </g>
+  <!-- roll 2: mint with flowers -->
+  <g>
+    <rect x="245" y="80" width="110" height="210" rx="20" fill="#9DBDEA" stroke="#16324A" stroke-width="3"/>
+    <ellipse cx="300" cy="80" rx="55" ry="16" fill="#EEF1F6" stroke="#16324A" stroke-width="3"/>
+    <ellipse cx="300" cy="80" rx="24" ry="7" fill="#9DBDEA"/>
+    <circle cx="280" cy="140" r="12" fill="#EEF1F6"/>
+    <circle cx="280" cy="140" r="5" fill="#B9CDEB"/>
+    <circle cx="320" cy="190" r="12" fill="#EEF1F6"/>
+    <circle cx="320" cy="190" r="5" fill="#B9CDEB"/>
+    <circle cx="285" cy="245" r="10" fill="#EEF1F6"/>
+    <circle cx="285" cy="245" r="4" fill="#B9CDEB"/>
+  </g>
+  <!-- roll 3: lavender floral -->
+  <g>
+    <rect x="370" y="110" width="110" height="180" rx="20" fill="#C9D9F2" stroke="#16324A" stroke-width="3"/>
+    <ellipse cx="425" cy="110" rx="55" ry="16" fill="#EEF1F6" stroke="#16324A" stroke-width="3"/>
+    <ellipse cx="425" cy="110" rx="24" ry="7" fill="#C9D9F2"/>
+    <circle cx="405" cy="160" r="12" fill="#EEF1F6"/>
+    <circle cx="405" cy="160" r="5" fill="#D7E5F5"/>
+    <circle cx="445" cy="210" r="12" fill="#EEF1F6"/>
+    <circle cx="445" cy="210" r="5" fill="#D7E5F5"/>
+    <circle cx="410" cy="255" r="10" fill="#EEF1F6"/>
+    <circle cx="410" cy="255" r="4" fill="#D7E5F5"/>
+  </g>
+  <!-- loose tape strip -->
+  <path d="M120 300 q60 22 120 6 q60 -16 120 4 q60 20 120 -6" fill="none" stroke="#4472C4" stroke-width="10" stroke-linecap="round" opacity="0.5"/>
+</svg>

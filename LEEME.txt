@@ -1,0 +1,550 @@
+PROTOTIPO DE LUMEN — SITIO MULTIPÁGINA + BASE DE DATOS MYSQL
+============================================================
+
+QUÉ ES ESTO
+-----------
+La página del prototipo de Lumen, como un sitio con una página por
+apartado, todas con los mismos estilos y la misma lógica. Además va la
+base de datos en MySQL Server con los datos de ejemplo del documento.
+El nav, el pie, el banner de cookies y el botón de WhatsApp los inyecta
+js/app.js al cargar cada página (no están duplicados en los HTML).
+
+El HTML único anterior (lumen-prototipo-del-sistema.html) quedó
+obsoleto y lo sustituye este ZIP multipágina.
+
+CÓMO ABRIR EL SITIO
+--------------------
+1. Descomprime este ZIP donde quieras.
+2. Abre el archivo index.html con doble clic (Chrome, Edge o Firefox).
+   No se instala nada ni se levanta ningún servidor.
+   Solo las letras (fuentes) necesitan internet; sin internet igual abre.
+3. La primera pantalla es el inicio público de la tienda (home): nav bar,
+   animación de mar, tarjetas a cada apartado y pie. El botón "Entrar"
+   lleva al acceso.
+4. Para entrar al sistema: en el acceso, elige el rol y se rellenan sus
+   credenciales de prueba. Al entrar como "Administradora" se ven los
+   10 módulos; como "Empleado" solo los 7 de operación (sin Proveedores,
+   Usuarios ni Base de datos). Al entrar como "Cliente" se vuelve al
+   inicio con una bienvenida ("Hola, Mariana") y la cuenta se lleva
+   desde el menú de cuenta del header (avatar con el nombre): Mi panel,
+   Mis pedidos, Historial de compras, Calendario, Personalizar,
+   Mi cuenta y Cerrar sesión, más el carrito. Las páginas de cliente
+   llevan pestañas arriba (las 7 secciones) y no tienen la barra
+   lateral del sistema.
+5. El selector "Ver el sistema como" aparece SOLO en la barra lateral
+   de la Administradora y SOLO sirve para previsualizar el sistema
+   como Empleado: mientras la vista previa está activa se ve un aviso
+   de "vista previa" en la parte superior de la pantalla, y al salir
+   se vuelve al rol real de Administradora. El Empleado y el Cliente
+   no tienen selector: un usuario nunca puede subir su propio rol;
+   el rol sale solo de la cuenta con la que inició sesión.
+
+CUENTAS DEMO (solo para el prototipo, sin servidor)
+----------------------------------------------------
+  Administradora   ana.reyes@lumen.mx / lumen2026
+                   10 módulos: Panel, Catálogo, Inventario, Clientes,
+                   Pedidos, Reportes, Calendario, Proveedores, Usuarios
+                   y Base de datos
+  Empleado         empleado@lumen.mx / empleado2026
+                   7 módulos de operación: Panel, Catálogo, Inventario,
+                   Clientes, Pedidos, Reportes y Calendario
+  Cliente          mariana.lopez@ejemplo.com / cliente2026 (Mariana López)
+                   Al entrar vuelve al inicio con su bienvenida; su cuenta
+                   está en el menú de cuenta del header (Mi panel,
+                   Mis pedidos, Historial de compras, Calendario,
+                   Personalizar, Mi cuenta) y el carrito
+
+EL SITIO (29 PÁGINAS)
+----------------------
+En la raíz solo quedan index.html y este LEEME.txt; las páginas viven
+en sus carpetas. Todas las rutas son relativas: el sitio funciona
+descomprimido en cualquier carpeta.
+
+Públicas (se abren sin entrar):
+  index.html                             Inicio: hero con la animación
+                                         de mar, franja de categorías,
+                                         pasos para pedir y tarjetas
+  paginas/publicas/productos.html        Productos: los 15 del catálogo,
+                                         con buscador, filtro por
+                                         categoría y botón para agregar
+                                         al carrito
+  paginas/publicas/modelos.html          Modelos agrupados por categoría
+  paginas/publicas/nosotros.html         La tienda, lo que vende, quién
+                                         atiende y dónde está (mapa
+                                         grande + Cómo llegar)
+  paginas/publicas/como-lo-manejamos.html  Cómo pedir, cómo avanza un
+                                         pedido y preguntas frecuentes
+  paginas/publicas/cumplimiento.html     Cumplimiento: los 35 puntos
+                                         (para visitantes y clientes,
+                                         no es módulo del personal)
+  paginas/publicas/privacidad.html       Aviso de privacidad
+  paginas/publicas/terminos.html         Términos y condiciones
+  paginas/publicas/404.html              Página no encontrada, con
+                                         enlaces de regreso
+
+Acceso (sin sesión):
+  paginas/acceso/acceso.html             Iniciar sesión (demo, 3 roles)
+  paginas/acceso/registro.html           Crear cuenta de cliente
+                                         (solo clientes)
+  paginas/acceso/recuperar.html          Recuperar contraseña
+                                         (simulado, sin correo)
+
+Sistema (piden sesión y rol; sin sesión redirigen a acceso.html):
+  paginas/sistema/panel.html             Panel principal
+  paginas/sistema/catalogo.html          Catálogo de productos (con
+                                         variantes y proveedor de cada
+                                         producto)
+  paginas/sistema/inventario.html        Inventario por variante y
+                                         bitácora de movimientos
+                                         (alerta RF04 por variante)
+  paginas/sistema/clientes.html          Clientes
+  paginas/sistema/pedidos.html           Pedidos (con anticipo y saldo;
+                                         cancelación)
+  paginas/sistema/reportes.html          Reportes (solo ventas
+                                         entregadas) + CSV
+  paginas/sistema/calendario.html        Calendario de pedidos
+                                         (personal)
+  paginas/sistema/proveedores.html       Proveedores: crear, editar,
+                                         eliminar y asignar a productos
+                                         (solo administradora)
+  paginas/sistema/usuarios.html          Usuarios y roles (solo
+                                         administradora)
+  paginas/sistema/basedatos.html         Base de datos: las 10 tablas
+                                         MySQL con sus filas
+
+Cliente (piden sesión de cliente; sin sesión redirigen a acceso.html):
+  paginas/cliente/cliente.html           Mi panel
+  paginas/cliente/cliente-pedidos.html   Mis pedidos (con anticipo
+                                         y saldo)
+  paginas/cliente/cliente-historial.html Historial de compras (pedidos
+                                         entregados)
+  paginas/cliente/carrito.html           Mi carrito: cantidades, total,
+                                         tiempo estimado y recogida en
+                                         tienda
+  paginas/cliente/cliente-calendario.html  Calendario de mis pedidos
+  paginas/cliente/cliente-personalizar.html  Personalizar con vista
+                                         previa
+  paginas/cliente/cliente-cuenta.html    Mi cuenta (datos, preferencias,
+                                         favoritos, contraseña y derechos)
+
+El Aviso de privacidad y los Términos se pueden consultar desde el pie
+de una línea de cualquier página, sin entrar al sistema. El
+Cumplimiento (las 35 normas, para usuarios nuevos y clientes) se abre
+desde Mi cuenta (botón "Las 35 normas") o por su dirección directa
+(paginas/publicas/cumplimiento.html). Si las páginas legales se abren
+sin sesión, el menú lateral no muestra los módulos y solo aparece un
+aviso con el botón Entrar.
+
+PREFERENCIAS DEL CLIENTE (POR CUENTA)
+-------------------------------------
+- En Mi cuenta, "Mis preferencias" se guarda en la cuenta
+  (sessionStorage, clave lumen_prefs_<correo>): categorías favoritas,
+  productos favoritos (corazón en Productos y Modelos), tamaño del
+  texto (A− A A+), tema (claro/oscuro) y contacto preferido
+  (WhatsApp o Instagram). Se aplican al momento, sin recargar.
+- Las categorías favoritas reordenan la tienda: en Productos y en los
+  destacados de Mi panel salen primero los productos de esas
+  categorías. Las secciones de Modelos mantienen su orden fijo
+  (Agendas, Stickers, Sets, Temporada, Escritura).
+- Los favoritos se ven en Mi cuenta ("Mis favoritos"). El contacto
+  preferido queda guardado en cada pedido que se confirma.
+- El tema y el tamaño del texto también se pueden cambiar desde el
+  header (botón de luna/sol y control A− A A+); para el cliente se
+  guardan en su cuenta, para el visitante solo en esta pestaña.
+
+CARRITO Y PEDIDOS (CLIENTE)
+----------------------------
+- Desde Productos y desde Personalizar se agregan productos al carrito,
+  con cantidades. El carrito se guarda en esta pestaña del navegador
+  (sessionStorage) y se ve en el contador del carrito del header
+  y en carrito.html.
+- En el carrito se ve el total, el tiempo estimado de entrega
+  (normal 1–2 días, personalizado 3–5 días, aproximado) y la recogida
+  en la tienda. Al confirmar se crea UN solo pedido en estado "Recibido"
+  y el carrito se vacía. Si el pedido es personalizado se captura el
+  anticipo y queda su saldo pendiente (total − anticipo).
+- El stock se descuenta SOLO cuando el pedido se entrega (no al crearlo).
+  Un pedido en "Recibido" no descuenta stock.
+- El cliente puede cancelar su pedido solo si está en "Recibido" o
+  "En diseño", con confirmación. El personal puede cancelarlo en
+  cualquier etapa antes de "Listo". Al cancelar, si el pedido ya
+  había descontado stock, se devuelve y se registra el movimiento
+  de entrada; si no lo había descontado, no se registra ningún
+  movimiento de inventario y el stock no cambia.
+- Sin stock descontado, ya no se registra ningún movimiento de inventario al cancelarlo.
+  Los pedidos cancelados NO cuentan en los reportes de ventas entregadas.
+- Antes de entregar un pedido que no está pagado, el sistema
+  muestra una confirmación que advierte el saldo pendiente; la
+  entrega no se bloquea: se puede entregar de todas formas y el
+  pedido sigue marcado como no pagado (el cliente puede pagarlo
+  después con el botón Pagar).
+- Un pedido entregado no se puede editar (RF14) ni uno cancelado.
+- El Historial de compras muestra solo los pedidos entregados del
+  cliente: fecha, productos, cantidades, total y estado. Los pedidos
+  en curso se ven en Mis pedidos.
+
+PROVEEDORES Y VARIANTES (SOLO ADMINISTRADORA)
+----------------------------------------------
+- Proveedores (3 de ejemplo): Papelería Mayorista del Centro,
+  Distribuidora Kawaii MX y Papelería y Diseño del Valle. Se pueden
+  crear, editar, eliminar y asignar a productos desde la pantalla
+  Proveedores. Al eliminar un proveedor, los productos que surtía
+  quedan sin proveedor asignado.
+- Cada producto tiene una o más variantes (color o modelo) con su
+  propio stock y stock mínimo. La Agenda 2026 Floral tiene dos
+  variantes: Rosa (stock 6, mínimo 3) y Azul (stock 4, mínimo 2).
+  La alerta de stock mínimo (RF04) es POR VARIANTE: por ejemplo,
+  la Washi tape flores tiene 2 ≤ mínimo 5 y dispara la alerta.
+- La pantalla Base de datos muestra las 10 tablas MySQL con sus
+  filas reales, incluidos los 3 proveedores y las variantes.
+
+DATOS DE EJEMPLO
+----------------
+- 5 categorías: Agendas, Stickers, Sets, Temporada y Escritura.
+  La Pluma gel pastel (PL-001, $25) está en Escritura, no en Agendas.
+- 15 productos (8 del documento + 7 nuevos de ejemplo para completar
+  3 por categoría en Modelos), 2 clientes (Mariana López, Sofía Ramírez),
+  4 ventas.
+  Ventas entregadas: $987 / 13 unidades (pedidos #1, #2 y #3).
+  El pedido #4 (Sofía, personalizado, anticipo $120, total $259)
+  está en producción y vence el 10/12/2026 (fechas actualizadas
+  a hoy, 07/12/2026: ya no hay fechas vencidas sin marcar).
+- Cada producto tiene una descripción de 1–2 frases (en la tabla
+  producto del SQL, columna descripcion, y en el prototipo): se ve
+  en Productos, Modelos, Catálogo, el detalle del producto, el
+  carrito y Personalizar.
+- Todos los datos son de ejemplo (datos de ejemplo / sample data),
+  incluidos los proveedores y los datos de los clientes. No hay
+  datos reales de la tienda.
+- La fecha de "hoy" del prototipo está fija en 2026-12-07 en la
+  función todayInput() de js/app.js: ahí se cambia cuando se
+  quiera mover el "hoy" del prototipo.
+
+CONTACTO (PROVISIONAL — NÚMERO POR CONFIRMAR)
+----------------------------------------------
+El número de WhatsApp de la tienda es provisional y NO es real:
+  5215500000000. El pie ya no lleva botón de WhatsApp: es una sola
+  línea con el Aviso de privacidad y los Términos y condiciones.
+  El botón flotante sí indica «número por confirmar» hasta que
+  Javier dé el número real.
+El teléfono y el Instagram de la tienda tampoco tienen valor real
+en los datos (solo "Instagram y WhatsApp de la tienda").
+El número, el teléfono y el Instagram se cambian en UNA sola
+constante, CONFIG_CONTACTO, al inicio de js/app.js (ahí dice dónde
+cambiarlos). Todo el sitio lee de ahí.
+
+El botón flotante de WhatsApp aparece SOLO en las páginas públicas:
+inicio, productos, modelos y nosotros. No aparece en cómo lo
+manejamos, cumplimiento, el acceso, el registro, la recuperación,
+el sistema del personal ni las páginas del cliente. En celular
+queda arriba de la barra inferior y no tapa el banner de cookies.
+
+Los enlaces externos son reales: el mapa de Nosotros es Google Maps
+con la dirección de la tienda (de CONFIG_CONTACTO); WhatsApp es
+wa.me con el número de CONFIG_CONTACTO (provisional); Instagram
+enlaza a la página genérica https://www.instagram.com/ mientras no
+haya usuario real de la tienda (no se inventa ninguna cuenta); en
+Términos y Privacidad hay un enlace a PROFECO
+(https://www.gob.mx/profeco) como "tus derechos como consumidor".
+Todos los enlaces externos abren en pestaña nueva
+(target="_blank", rel="noopener noreferrer"). Ningún enlace es
+href="#" ni está muerto.
+
+ACCESIBILIDAD Y LECTURA
+-----------------------
+- Texto base de 17 px con interlineado 1.6; ningún texto de
+  contenido por debajo de 14 px. El control "A− A A+" de la barra
+  superior cambia el tamaño del texto y se recuerda en esta
+  pestaña (sessionStorage); la escala va de 0.85x a 1.3x.
+- Contraste revisado en modo claro y oscuro (WCAG AA) y objetivos
+  táctiles de al menos 44 px.
+- Las ilustraciones son SVG originales dentro de imagenes/
+  (hero, una por categoría, Nosotros, cada paso de "Cómo lo
+  manejamos" y los estados vacíos), con alt descriptivo,
+  loading="lazy", width y height para no mover el contenido al
+  cargar. Las 8 fotos de producto siguen siendo las mismas.
+- Animaciones: aparición suave de las tarjetas al hacer scroll,
+  hover y foco en tarjetas y botones, línea de tiempo del pedido
+  con progreso animado, contadores animados en los KPIs del
+  panel y transición entre pestañas y filtros. Todo se desactiva
+  con prefers-reduced-motion (en ese caso no hay animación).
+- Estilos de impresión: al imprimir pedidos y reportes se ocultan
+  la navegación, el botón de WhatsApp, el banner de cookies y los
+  botones; queda solo el contenido.
+- Los formularios muestran su estado de carga (botón con
+  "Entrando…", "Creando cuenta…", "Buscando cuenta…") y sus
+  errores en un aviso visible.
+- El modo oscuro está revisado en todas las páginas.
+- No hay testimonios ni reseñas inventadas.
+
+BASE DE DATOS MYSQL
+-------------------
+Carpeta base-de-datos/ con el archivo lumen_mysql.sql (MySQL 8.0+):
+- Crea la base "lumen" (utf8mb4_spanish_ci) y las 10 tablas con
+  sus 6 índices (ver docs/API.md para el listado completo).
+- Datos de ejemplo: 5 categorías, 3 proveedores, 15 productos con
+  su proveedor y su descripción (columna descripcion, TEXT),
+  16 variantes con su stock (la Agenda 2026 Floral tiene 2),
+  2 clientes, 3 usuarios (administradora, cliente y empleado),
+  4 ventas, 8 detalles, 6 movimientos y 2 aceptaciones
+  de términos.
+- La tabla usuario tiene id_cliente (nullable, FK a cliente) para
+  ligar la cuenta de cliente con su registro (Mariana López,
+  usuario 2, con cliente 1). La tabla venta tiene pagado (BOOLEAN,
+  por defecto false) y metodo_pago (VARCHAR(20), null): los
+  pedidos #1, #2 y #3 están pagados y el #4 no (solo anticipo).
+- El campo usuario.password_hash trae el placeholder
+  'CAMBIAR_POR_HASH_BCRYPT': hay que sustituirlo por un hash
+  bcrypt real al crear cada usuario (ver docs/API.md).
+- Importar: en MySQL Workbench, Archivo → Ejecutar script SQL…
+  y elegir lumen_mysql.sql. Incluye 2 consultas de verificación
+  al final: la alerta RF04 (Washi tape flores) y las ventas
+  entregadas ($987, 13 unidades).
+
+docs/API.md
+-----------
+Documento con los endpoints REST que harían falta para el backend
+real (auth, productos, variantes, clientes, pedidos, inventario,
+reportes, usuarios, preferencias y favoritos): método, ruta, cuerpo,
+respuesta y rol requerido, más la nota sobre bcrypt y la columna
+descripcion de producto. No es código que funcione: es el contrato
+para el equipo que construya el sistema. También documenta las
+redirecciones del prototipo (cliente al inicio tras entrar, carrito
+pendiente al confirmar sin sesión) y las preferencias por cuenta.
+
+CAMBIOS DE ESTA RONDA (2026-12-07, FASE 2 DE LA RONDA DOBLE)
+------------------------------------------------------------
+- Se eliminó la puerta de términos al entrar: ya no hay pantalla de
+  términos al iniciar sesión con ninguna de las 3 cuentas. La única
+  aceptación es la casilla al crear una cuenta (registro de cliente
+  o alta de usuario en Usuarios). Sin marcarla no se crea la cuenta.
+- El cliente ya no entra a "Mi panel" al iniciar sesión o registrarse:
+  vuelve al inicio con su bienvenida ("Hola, Mariana"). Su cuenta se
+  lleva desde el menú de cuenta del header (6 enlaces + Cerrar
+  sesión) y sus páginas llevan pestañas arriba, sin barra lateral.
+- El pie es de una línea en todo el sitio: solo Aviso de privacidad
+  y Términos y condiciones. Ya no enlaza Cumplimiento ni WhatsApp.
+  Cumplimiento se abre desde Mi cuenta ("Las 35 normas").
+- El botón flotante de WhatsApp ahora sale también en Modelos y ya
+  no en Cómo lo manejamos: solo inicio, productos, modelos y
+  nosotros. El botón de WhatsApp de Nosotros ya lleva el enlace
+  real en el HTML (antes era href="#" que solo JS reescribía).
+- Términos es ahora texto corrido sin las 35 normas, con su título
+  en h1 como página pública y de nuevo con el enlace a PROFECO.
+  Cumplimiento ya no menciona la puerta de entrada: el punto 16
+  dice solo que hay que marcar la casilla al registrarse.
+- Las categorías favoritas reordenan la tienda: al marcar una en
+  Mi cuenta, Productos y los destacados de Mi panel ponen primero
+  esa categoría. Corregido: antes, al cargar Productos, el listado
+  estático no se reordenaba hasta tocar un filtro.
+- El registro de aceptación de términos empieza vacío en una sesión
+  nueva (la administradora demo ya no deja una aceptación al
+  entrar): se llena al registrar un cliente o al crear un usuario
+  marcando la casilla.
+- Pruebas actualizadas a la nueva estructura (test_cliente.js,
+  test_nuevos_flujos.js, test_regresion.js, test_correcciones.js,
+  sweep_paginas.js, verify_ronda13.py) y suite nueva test_ronda2.js
+  con los 4 flujos: visitante→carrito→login→confirmar, cliente en
+  la tienda, favoritas que reordenan, y personal sin nada de cliente.
+  Barrido: 0 errores de consola en las 29 páginas con los 3 roles
+  y sin sesión; 0 enlaces rotos; sin anchos fijos que desborden
+  a 390 px (comprobación estática, sin navegador real) ni a 1280 px.
+
+CAMBIOS DE ESTA RONDA (2026-12-07, 6 CORRECCIONES)
+--------------------------------------------------
+- Acceso: se quitó el bloque de olas del fondo del panel izquierdo
+  (quedaban cortadas abajo); queda solo la banda de olas de la propia
+  ilustración como divisor entre la ilustración y el texto, y el texto
+  queda cerca de las olas, sin el hueco vacío. En registro y recuperar
+  igual. El panel se ve completo sin scroll en 1280x720.
+- Acceso, registro y recuperar: ojito para ver la contraseña en cada
+  campo (también en las dos confirmaciones). Es un botón real (teclado)
+  con aria-label "Mostrar contraseña" / "Ocultar contraseña" y no tapa
+  el texto del campo.
+- Acceso, registro y recuperar: el logo "Lumen." ya es un enlace: sin
+  sesión lleva al inicio; con sesión de personal, a su panel; con
+  sesión de cliente, al inicio de la tienda.
+- Modelos: 3 productos por categoría (15 en total). Productos nuevos
+  de ejemplo: AG-003 Agenda 2026 Pastel ($179, stock 10), ST-003
+  Stickers Flores x12 ($45, stock 18), SET-003 Set Papelería Verde
+  ($249, stock 5), WT-002 Washi tape pastel ($35, stock 8), WT-003
+  Washi tape estrellas ($35, stock 6), PL-002 Pluma gel negra ($25,
+  stock 25) y PL-003 Pluma gel azul ($25, stock 25). Su imagen es la
+  ilustración SVG de su categoría. Las ventas entregadas no cambian
+  ($987, 13 unidades): los productos nuevos no tienen pedidos. El
+  inventario total sube a 182 piezas.
+- Menú de cuenta: ya no se cierra al bajar el cursor hacia las
+  opciones (puente de hover entre el botón y el menú) y además se
+  abre/cierra con clic. Funciona con teclado y se cierra con Escape
+  o al hacer clic fuera.
+- Páginas separadas: Términos y Aviso de privacidad ya no se abren
+  dentro del cascarón del sistema (antes un cliente o visitante veía
+  la barra lateral del personal con el nombre de la administradora);
+  ahora se ven como páginas públicas, con la cabecera y el pie de la
+  tienda. Las páginas de cliente siguen con cabecera pública y
+  pestañas, sin barra lateral; el panel del personal sigue con su
+  barra lateral y sus módulos, sin pestañas ni elementos de cliente.
+- Pruebas actualizadas (test_cliente.js, test_nuevos_flujos.js,
+  test_regresion.js, test_ronda2.js, test_correcciones.js) con los
+  conteos nuevos (15 productos, 3 por categoría) y pruebas nuevas
+  de esta ronda. Barrido: 0 errores de consola en las 29 páginas
+  con los 3 roles y sin sesión; 0 enlaces rotos.
+
+LO QUE ESTE PROTOTIPO NO HACE (Y NO PRETENDE)
+---------------------------------------------
+- No guarda nada en un servidor: todo vive en esta pestaña del
+  navegador (sessionStorage) y se borra al cerrar la pestaña.
+  Los pedidos, el carrito, las cuentas y los cambios se pierden
+  al cerrar la pestaña.
+- No conecta con la base de datos MySQL: el SQL es para el
+  sistema real que el equipo va a construir; la página usa sus
+  propios datos de ejemplo en js/app.js.
+- No envía correos ni mensajes de WhatsApp: el botón de WhatsApp
+  abre el chat (número provisional por confirmar) y la
+  recuperación de contraseña es simulada.
+- Los pagos son simulados: al pagar un pedido se marca como
+  pagado en la pantalla, sin cobrar nada.
+- El calendario marca las fechas de entrega de los pedidos de
+  ejemplo; no es un calendario de reservas.
+
+LISTA DE CAMBIOS DE ESTA RONDA (CORRECCIONES DE JAVIER, 2026-12-07)
+--------------------------------------------------------------------
+- Términos y condiciones más grandes y aceptación obligatoria: el
+  bloque de las 35 normas (Cumplimiento) ahora es una tarjeta
+  destacada que ocupa media pantalla, con scroll interno. En el
+  registro de cliente nuevo aparece ese mismo bloque grande con las
+  35 normas COMPLETAS (número y título, no un resumen), la casilla de
+  aceptación y el botón «Aceptar y continuar»: el botón «Crear mi
+  cuenta» empieza deshabilitado y no se activa hasta aceptar. Sin
+  aceptar no se puede registrarse ni entrar.
+- Puerta de aceptación al entrar por primera vez: una cuenta sin
+  aceptación registrada no entra al sistema. Al iniciar sesión con
+  esa cuenta se muestra el mismo bloque grande de las 35 normas a
+  pantalla completa y la entrada queda bloqueada hasta marcar la
+  casilla y pulsar «Aceptar y continuar». La aceptación queda
+  registrada con nombre, correo y fecha (punto 23) y ya no vuelve a
+  aparecer. Las cuentas que aceptaron al crearse (registro de cliente
+  o alta en Usuarios) entran directo.
+- Contacto en el pie: el bloque de contacto del pie ya no muestra
+  «número por confirmar» y solo tiene el botón de WhatsApp (con
+  animación de pulso); se quitó el botón «Llamar» y el botón de
+  Instagram de ese bloque. Instagram queda como enlace pequeño de
+  texto en el pie. El botón flotante de WhatsApp no cambia (sigue
+  indicando «número por confirmar»).
+- Fotos sin rótulo: se quitó «Imagen ilustrativa generada con IA»
+  de todas las tarjetas de producto (Productos, Modelos, Catálogo,
+  detalle y Personalizar). El punto 15 de Cumplimiento ahora es
+  «No aplica»: el proyecto decidió no etiquetar las fotos.
+- Modelos: la ilustración de cada categoría ahora llena la altura
+  de su sección (alineación recta con las tarjetas), en escritorio
+  y en móvil (1 columna).
+- Nosotros: la ubicación es lo principal: mapa grande de Google
+  Maps (420 px de alto, ancho completo) con la dirección y el
+  enlace «Cómo llegar». Se quitó la ilustración nosotros.svg.
+- Nosotros: se quitó el bloque duplicado de botones de contacto
+  (WhatsApp/Llamar/Instagram); WhatsApp y los enlaces de
+  Términos/Privacidad/Cumplimiento aparecen una sola vez, en el pie.
+- Acceso: el panel izquierdo de «Lumen.» ahora tiene la animación
+  de olas del inicio, anclada abajo.
+- Paneles por rol: cada rol tiene su propio panel: la
+  Administradora ve KPIs con contadores animados y un resumen de
+  reportes por categoría; el Empleado ve primero su cola de trabajo
+  (pedidos en curso) y las alertas de stock; el Cliente ve su
+  próxima entrega destacada, sus pedidos en curso y el acceso a
+  personalizar. Cada panel tiene su banda y su acento propios.
+
+LISTA DE CAMBIOS DE ESTA VERSIÓN (RONDA DE 13 PUNTOS)
+----------------------------------------------------
+- Orden de archivos: en la raíz solo quedan index.html y LEEME.txt;
+  las páginas viven en paginas/publicas/, paginas/acceso/,
+  paginas/sistema/ y paginas/cliente/; API.md se movió a docs/ y el
+  favicon a imagenes/favicon.svg. Todas las rutas relativas están
+  actualizadas (CSS, script, imágenes, nav, footer, redirecciones,
+  guardia de sesión, 404 y og:image).
+- HTML: cada página tiene estructura semántica real (header, nav,
+  main, footer), un solo <h1> y jerarquía h2/h3 correcta, con title
+  y meta description únicos por página. El contenido principal de
+  las páginas públicas está escrito en el propio HTML (productos,
+  modelos, nosotros, cómo lo manejamos, cumplimiento); JS solo
+  agrega comportamiento (filtros, buscador, carrito).
+- Footer: un solo footer compacto por página, con los enlaces a
+  Términos, Privacidad y Cumplimiento una sola vez cada uno; en el
+  sistema (personal y cliente), el footer es de una sola línea.
+- Botón de WhatsApp: solo en las páginas públicas inicio, productos,
+  nosotros y cómo lo manejamos; no en acceso, registro, sistema del
+  personal ni panel del cliente. En celular no tapa el banner de
+  cookies ni la barra inferior.
+- Selector de rol (falla de permisos): el selector "Ver el sistema
+  como" ahora es SOLO para la Administradora y SOLO previsualiza
+  como Empleado, con un aviso visible de "vista previa" mientras
+  está activa; al salir vuelve a su rol real. El Empleado y el
+  Cliente no tienen selector. setRole() ya no eleva el rol: un
+  intento de subirlo (por ejemplo desde la consola) se ignora con
+  un aviso. El rol sale solo de la cuenta con la que se inició
+  sesión.
+- Descripción de productos: cada uno de los 15 productos tiene una
+  descripción de 1–2 frases, visible en Productos, Modelos,
+  Catálogo, el detalle del producto, el carrito y Personalizar;
+  la columna descripcion (TEXT) se agregó a producto en
+  lumen_mysql.sql y se documenta en docs/API.md.
+- Pantalla Base de datos: ahora dice y muestra esquema MySQL
+  (INT AUTO_INCREMENT, DECIMAL, TIMESTAMP); el orden de categorías
+  se unificó con el SQL como canónico: 4=Temporada, 5=Escritura,
+  en app.js, productos, modelos, filtros y reportes.
+- Texto más legible: base de 17 px, interlineado 1.6, nada por
+  debajo de 14 px, control "A− A A+" en la nav (se recuerda en
+  sessionStorage), contraste WCAG AA en modo claro y oscuro y
+  objetivos táctiles de al menos 44 px.
+- Imágenes: 11 ilustraciones SVG originales en imagenes/ (hero,
+  una por categoría, cada paso de "Cómo lo manejamos"
+  y los estados vacíos), con alt descriptivo, loading="lazy",
+  width y height. Paleta pastel coherente con la marca.
+- Animaciones: aparición suave de tarjetas al hacer scroll, hover
+  y foco, línea de tiempo del pedido con progreso animado,
+  contadores animados en los KPIs del panel y transición entre
+  pestañas y filtros; todo respeta prefers-reduced-motion.
+- Enlaces reales: mapa con Google Maps (dirección de
+  CONFIG_CONTACTO), WhatsApp con wa.me y el número de
+  CONFIG_CONTACTO, Instagram a la página genérica
+  https://www.instagram.com/ (sin inventar cuenta) y PROFECO
+  (https://www.gob.mx/profeco) en Términos y Privacidad; todos
+  los externos con target="_blank" rel="noopener noreferrer".
+- Diseño menos repetitivo: cada sección con su layout (Inicio con
+  hero, franja de categorías y pasos; Productos en cuadrícula con
+  imagen grande, etiqueta de categoría y descripción; Modelos en
+  secciones alternadas; Nosotros con historia, mapa y contacto;
+  Cómo lo manejamos con línea de tiempo vertical) y un color de
+  acento por categoría usado en etiquetas, bordes y gráficas de
+  reportes.
+- Otros apartados: buscador de productos en las páginas públicas
+  (filtra por nombre, SKU, descripción o categoría); preguntas
+  frecuentes en "Cómo lo manejamos"; estilos de impresión para
+  pedidos y reportes; estados de carga y de error visibles en los
+  formularios; modo oscuro revisado en todas las páginas. Sin
+  testimonios inventados.
+- Cambios de rondas anteriores que se mantienen: cancelación sin
+  movimiento de inventario si el pedido no había descontado stock;
+  eliminar cliente (opción A, pedidos conservados como "Cliente
+  eliminado"); pagado/metodo_pago en venta (#1–#3 pagados, #4 no);
+  id_cliente en usuario; tabla aceptacion_terminos (10 tablas,
+  6 índices, 3 usuarios); contraseña obligatoria al crear usuario;
+  advertencia al entregar sin pago; CSV con escapado RFC 4180;
+  todayInput() fijo en 2026-12-07.
+
+ARCHIVOS EN ESTE ZIP
+--------------------
+  index.html, LEEME.txt,
+  paginas/publicas/ (productos.html, modelos.html, nosotros.html,
+    como-lo-manejamos.html, cumplimiento.html, privacidad.html,
+    terminos.html, 404.html),
+  paginas/acceso/ (acceso.html, registro.html, recuperar.html),
+  paginas/sistema/ (panel.html, catalogo.html, inventario.html,
+    clientes.html, pedidos.html, reportes.html, calendario.html,
+    proveedores.html, usuarios.html, basedatos.html),
+  paginas/cliente/ (cliente.html, cliente-pedidos.html,
+    cliente-historial.html, carrito.html, cliente-calendario.html,
+    cliente-personalizar.html, cliente-cuenta.html),
+  css/estilos.css, js/app.js, docs/API.md,
+  imagenes/ (8 fotos de productos, favicon.svg y 12 ilustraciones
+    SVG),
+  base-de-datos/lumen_mysql.sql

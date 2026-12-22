@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400" role="img">
+  <title>Caja abierta vacía con una lupa</title>
+  <rect width="400" height="400" fill="#EEF1F6"/>
+  <circle cx="70" cy="70" r="20" fill="#D7E5F5"/>
+  <circle cx="335" cy="330" r="22" fill="#C9D9F2"/>
+  <ellipse cx="185" cy="330" rx="130" ry="13" fill="#16324A" opacity="0.12"/>
+  <!-- open box -->
+  <g stroke="#16324A" stroke-width="3" stroke-linejoin="round">
+    <path d="M80 190 L185 150 L290 190 L290 300 Q290 312 278 312 L92 312 Q80 312 80 300 Z" fill="#E4EDFB"/>
+    <path d="M80 190 L185 230 L290 190 L185 150 Z" fill="#D7E5F5"/>
+    <path d="M80 190 L185 230 L185 312" fill="none"/>
+    <path d="M290 190 L185 230" fill="none"/>
+    <!-- flaps -->
+    <path d="M80 190 L40 150 L140 130 L185 150 Z" fill="#B9CDEB"/>
+    <path d="M290 190 L330 150 L230 130 L185 150 Z" fill="#B9CDEB"/>
+  </g>
+  <!-- magnifier -->
+  <g transform="rotate(-30 260 240)">
+    <circle cx="260" cy="215" r="52" fill="#9DBDEA" fill-opacity="0.45" stroke="#16324A" stroke-width="5"/>
+    <circle cx="260" cy="215" r="40" fill="none" stroke="#16324A" stroke-width="2" opacity="0.4"/>
+    <line x1="298" y1="253" x2="335" y2="292" stroke="#16324A" stroke-width="12" stroke-linecap="round"/>
+  </g>
+  <!-- dotted search marks -->
+  <circle cx="120" cy="130" r="6" fill="#4472C4"/>
+  <circle cx="150" cy="105" r="6" fill="#B9CDEB"/>
+  <circle cx="185" cy="95" r="6" fill="#9DBDEA"/>
+  <text x="200" y="368" font-family="Arial, sans-serif" font-size="17" font-weight="bold" fill="#16324A" text-anchor="middle">Aún no hay pedidos aquí</text>
+</svg>
