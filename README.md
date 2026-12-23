@@ -38,7 +38,7 @@ lumen-prototipo/
 
 1. **Descargar o clonar el repositorio**
    ```bash
-   git clone https://github.com/Ruben-JG/lumen-prototipo.git
+   git clone https://github.com/S2-N-O-N-S2/lumen-prototipo.git
    ```
 
 2. **Abrir el sitio**
