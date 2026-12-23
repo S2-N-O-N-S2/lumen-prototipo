@@ -58,10 +58,10 @@
          y se registra el movimiento; si no descontó (lo normal antes de
          "Listo"), no se registra ningún movimiento y el stock no cambia. */
       var sales = [
-        { folio: "#1", clientId: 1, type: "Personalizado", status: "Entregado", etapa: 5, anticipo: 100, entrega: "", fecha: "2026-11-20", pagado: true, stockDeducted: true, personalizacion: "Personalización en la agenda, según la solicitud de la clienta.", items: [ { pid: 1, vid: 1, qty: 2 }, { pid: 3, vid: 3, qty: 3 } ] },
-        { folio: "#2", clientId: 2, type: "Normal", status: "Entregado", etapa: 5, anticipo: 0, entrega: "", fecha: "2026-11-21", pagado: true, stockDeducted: true, personalizacion: "", items: [ { pid: 5, vid: 5, qty: 1 }, { pid: 7, vid: 7, qty: 4 } ] },
-        { folio: "#3", clientId: 1, type: "Normal", status: "Entregado", etapa: 5, anticipo: 0, entrega: "", fecha: "2026-11-22", pagado: true, stockDeducted: true, personalizacion: "", items: [ { pid: 8, vid: 8, qty: 1 }, { pid: 4, vid: 4, qty: 2 } ] },
-        { folio: "#4", clientId: 2, type: "Personalizado", status: "En producción", etapa: 3, anticipo: 120, entrega: "10/12/2026", fecha: "2026-11-23", pagado: false, stockDeducted: false, personalizacion: "Personalización solicitada por la clienta, con su imagen de referencia.", items: [ { pid: 2, vid: 2, qty: 1 }, { pid: 3, vid: 3, qty: 2 } ] }
+        { folio: "#1", clientId: 1, type: "Personalizado", status: "Entregado", etapa: 5, anticipo: 100, entrega: "", fecha: "2026-11-20", pagado: true, stockDeducted: true, personalizacion: "Personalización en la agenda, según la solicitud de la clienta.", items: [ { pid: 1, vid: 1, qty: 2, name: "Agenda 2026 Floral", sku: "AG-001", cat: "Agendas", price: 189 }, { pid: 3, vid: 3, qty: 3, name: "Stickers Kawaii x12", sku: "ST-001", cat: "Stickers", price: 45 } ] },
+        { folio: "#2", clientId: 2, type: "Normal", status: "Entregado", etapa: 5, anticipo: 0, entrega: "", fecha: "2026-11-21", pagado: true, stockDeducted: true, personalizacion: "", items: [ { pid: 5, vid: 5, qty: 1, name: "Set Papelería Rosa", sku: "SET-001", cat: "Sets", price: 249 }, { pid: 7, vid: 7, qty: 4, name: "Pluma gel pastel", sku: "PL-001", cat: "Escritura", price: 25 } ] },
+        { folio: "#3", clientId: 1, type: "Normal", status: "Entregado", etapa: 5, anticipo: 0, entrega: "", fecha: "2026-11-22", pagado: true, stockDeducted: true, personalizacion: "", items: [ { pid: 8, vid: 8, qty: 1, name: "Washi tape flores", sku: "WT-001", cat: "Temporada", price: 35 }, { pid: 4, vid: 4, qty: 2, name: "Stickers Frases x12", sku: "ST-002", cat: "Stickers", price: 45 } ] },
+        { folio: "#4", clientId: 2, type: "Personalizado", status: "En producción", etapa: 3, anticipo: 120, entrega: "10/12/2026", fecha: "2026-11-23", pagado: false, stockDeducted: false, personalizacion: "Personalización solicitada por la clienta, con su imagen de referencia.", items: [ { pid: 2, vid: 2, qty: 1, name: "Agenda 2026 Minimal", sku: "AG-002", cat: "Agendas", price: 169 }, { pid: 3, vid: 3, qty: 2, name: "Stickers Kawaii x12", sku: "ST-001", cat: "Stickers", price: 45 } ] }
       ];
 
       /* Usuarios del sistema (RF19, RF20): solo la administradora crea usuarios. */
@@ -166,11 +166,11 @@
         { date: "Pedido #3", pid: 4, vid: 4, kind: "Salida", qty: 2, reason: "Pedido #3 entregado", user: "Ana Patricia Reyes Molina" }
       ];
 
-      /* Productos más vendidos de los pedidos entregados (reporte del documento) */
-      var topProducts = [
-        { pid: 7, units: 4 }, { pid: 3, units: 3 }, { pid: 1, units: 2 },
-        { pid: 4, units: 2 }, { pid: 5, units: 1 }, { pid: 8, units: 1 }
-      ];
+      function topProductsData() {
+        var map = {}, order = [];
+        deliveredSales().forEach(function (s) { s.items.forEach(function (it) { if (!map[it.pid]) { map[it.pid] = { pid: it.pid, name: itemName(it), sku: itemSku(it), units: 0, amount: 0 }; order.push(map[it.pid]); } map[it.pid].units += it.qty; map[it.pid].amount += it.qty * itemPrice(it); }); });
+        return order.sort(function (a, b) { return b.units - a.units || b.amount - a.amount || a.pid - b.pid; });
+      }
 
       var state = {
         view: "panel",
@@ -179,10 +179,10 @@
         cart: [], clientCart: [], nextOrder: 5, nextClient: 3, nextProduct: 16, nextVariant: 17, nextSupplier: 4,
         detailPid: 1, detailCid: 1, detailFolio: "#4",
         movPid: 1, pedStep: 1, cookies: null, role: "admin", loggedIn: false, dbTable: "producto",
-        pedDraft: { clientId: 1, type: "Personalizado", anticipo: 0, entrega: "", personalizacion: "", imgRef: "" },
+        pedDraft: { clientId: 1, type: "Personalizado", anticipo: 0, entrega: "", personalizacion: "", imgRef: "", imgRefData: "", imgRefPending: false },
         clientId: null, calYear: 2026, calMonth: 11, calDay: null,
         calMonthCliente: null, calYearCliente: null,
-        persPid: 1, persVid: 1, persText: "", persPos: "centro", persImg: null, persQty: 1,
+        persPid: 1, persVid: 1, persText: "", persPos: "centro", persImg: null, persImgName: "", persImgData: "", persImgPending: false, persQty: 1,
         homeQuery: "", realRole: "admin", preview: false
       };
 
@@ -191,12 +191,18 @@
       function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
       function fmt(n) { return n.toLocaleString("es-MX", { style: "currency", currency: "MXN" }); }
       function prod(id) { for (var i = 0; i < products.length; i++) if (products[i].id === id) return products[i]; return null; }
+      function activeProducts() { return products.filter(function (p) { return !p.deleted; }); }
+      function itemPrice(it) { var p = prod(it.pid); return (it.price != null ? it.price : (p ? p.price : 0)); }
+      function itemName(it) { var p = prod(it.pid); return it.name || (p ? p.name : "—"); }
+      function itemSku(it) { var p = prod(it.pid); return it.sku || (p ? p.sku : ""); }
+      function itemCat(it) { var p = prod(it.pid); return it.cat || (p ? p.cat : "—"); }
+      function snapshotItem(it) { var p = prod(it.pid); if (!p) return it; return { pid: it.pid, vid: it.vid, qty: it.qty, name: p.name, sku: p.sku, cat: p.cat, price: p.price }; }
       function clientName(id) { for (var i = 0; i < clients.length; i++) if (clients[i].id === id) return clients[i].deleted ? "Cliente eliminado" : clients[i].name; return "—"; }
       function deliveredSales() { return sales.filter(function (s) { return s.status === "Entregado"; }); }
       function deliveredTotal() { var t = 0; deliveredSales().forEach(function (s) { t += saleTotal(s); }); return t; }
       function deliveredUnits() { var u = 0; deliveredSales().forEach(function (s) { s.items.forEach(function (it) { u += it.qty; }); }); return u; }
       function clientOrders(id) { return sales.filter(function (s) { return s.clientId === id; }).length; }
-      function saleTotal(s) { var t = 0; s.items.forEach(function (it) { t += prod(it.pid).price * it.qty; }); return t; }
+      function saleTotal(s) { var t = 0; s.items.forEach(function (it) { t += itemPrice(it) * it.qty; }); return t; }
       /* Stock POR VARIANTE (punto 4): el stock del producto es la suma de
          sus variantes; la alerta RF04 salta cuando ALGUNA variante está
          por debajo de su mínimo. syncStock recalcula stock/min del
@@ -207,9 +213,9 @@
       function findVariant(p, vid) { var vs = p.variants || []; for (var i = 0; i < vs.length; i++) if (vs[i].vid === vid) return vs[i]; return vs[0] || null; }
       function variantLabel(p, vid) { var v = findVariant(p, vid); return v ? v.label : "Única"; }
       function lowVariants(p) { return (p.variants || []).filter(function (v) { return v.stock < v.min; }); }
-      function lowVariantList() { var out = []; products.forEach(function (p) { lowVariants(p).forEach(function (v) { out.push({ p: p, v: v }); }); }); return out; }
+      function lowVariantList() { var out = []; activeProducts().forEach(function (p) { lowVariants(p).forEach(function (v) { out.push({ p: p, v: v }); }); }); return out; }
       function isLow(p) { return lowVariants(p).length > 0; }
-      function lowProducts() { return products.filter(isLow); }
+      function lowProducts() { return activeProducts().filter(isLow); }
       function stockPill(p) {
         if (prodStock(p) <= 0) return '<span class="pill bad">Agotado</span>';
         if (isLow(p)) { var lv = lowVariants(p)[0]; return '<span class="pill bad">Stock bajo · ' + prodStock(p) + ' pzas (' + esc(lv.label) + ': ' + lv.stock + '/' + lv.min + ')</span>'; }
@@ -306,7 +312,7 @@
       function cartHasPersonalized() { return cartItems().some(function (it) { return !!it.pers; }); }
       function cartEstimate() { return estimateDelivery(cartHasPersonalized()); }
       function cartAdd(pid, vid, qty, pers) {
-        var p = prod(pid); if (!p) return false;
+        var p = prod(pid); if (!p || p.deleted) return false;
         var v = findVariant(p, vid) || (p.variants || [])[0];
         if (!v) return false;
         qty = Math.max(1, qty || 1);
@@ -369,7 +375,8 @@
         var personalized = cartHasPersonalized();
         var est = estimateDelivery(personalized);
         var folio = "#" + state.nextOrder++;
-        var persTxt = "";
+        var persTxt = "", imgRef = "", imgRefData = "";
+        items.forEach(function (it) { if (it.pers && it.pers.imgRef && !imgRef) { imgRef = it.pers.imgRef; imgRefData = it.pers.imgRefData || ""; } });
         items.forEach(function (it) {
           if (it.pers) {
             var pp = prod(it.pid);
@@ -377,7 +384,7 @@
             persTxt += pp.name + ": " + (it.pers.text ? "«" + it.pers.text + "»" : "con foto del cliente") + " · " + it.pers.pos + ".";
           }
         });
-        sales.push({ folio: folio, clientId: state.clientId, type: personalized ? "Personalizado" : "Normal", status: "Recibido", etapa: 0, anticipo: anticipo, entrega: fmtDMY(est.to), fecha: dateKey(todayDate()), pagado: false, stockDeducted: false, personalizacion: persTxt, contacto: getPrefs().contact, items: items.map(function (it) { return { pid: it.pid, vid: it.vid, qty: it.qty }; }) });
+        sales.push({ folio: folio, clientId: state.clientId, type: personalized ? "Personalizado" : "Normal", status: "Recibido", etapa: 0, anticipo: anticipo, entrega: fmtDMY(est.to), fecha: dateKey(todayDate()), pagado: false, stockDeducted: false, personalizacion: persTxt, imgRef: imgRef, imgRefData: imgRefData, contacto: getPrefs().contact, items: items.map(function (it) { return snapshotItem(it); }) });
         cartClear();
         saveState();
         setFlash("Pedido " + folio + " registrado con " + items.length + (items.length === 1 ? " producto" : " productos") + ". Llegada aproximada entre " + fmtDMY(est.from) + " y " + fmtDMY(est.to) + ". Recoges en tienda. Te contactamos por " + getPrefs().contact + ".");
@@ -459,7 +466,7 @@
         paintFavs();
       }
       function favListHTML() {
-        var list = getPrefs().favs.map(function (id) { return prod(id); }).filter(function (p) { return !!p; });
+        var list = getPrefs().favs.map(function (id) { return prod(id); }).filter(function (p) { return !!p && !p.deleted; });
         if (!list.length) return '<p class="muted">Todavía no tienes favoritos. Toca el corazón de un producto en el catálogo o en Modelos para guardarlo aquí.</p>';
         return '<div class="featured">' + list.map(function (p) { return prodCardHTML(p); }).join("") + "</div>";
       }
@@ -523,20 +530,21 @@
          imagen (el pedido conserva su texto de personalización). */
       var STATE_KEY = "lumen_state";
       function saveState() {
-        try {
-          var cleanProducts = products.map(function (p) {
-            var c = {}; for (var k in p) c[k] = p[k];
-            if (typeof c.img === "string" && c.img.indexOf("blob:") === 0) c.img = null;
-            return c;
-          });
-          sessionStorage.setItem(STATE_KEY, JSON.stringify({
-            sales: sales, clients: clients, users: users, termAcceptances: termAcceptances,
+        var cleanProducts = products.map(function (p) {
+          var c = {}; for (var k in p) c[k] = p[k];
+          if (typeof c.img === "string" && c.img.indexOf("blob:") === 0) c.img = null;
+          return c;
+        });
+        function payload(salesData, cartData) {
+          return JSON.stringify({ sales: salesData, clients: clients, users: users, termAcceptances: termAcceptances,
             movements: movements, products: cleanProducts, registeredAccounts: registeredAccounts,
             passOverrides: passOverrides, nextOrder: state.nextOrder, nextClient: state.nextClient,
-            nextProduct: state.nextProduct, suppliers: suppliers, clientCart: state.clientCart,
-            nextVariant: state.nextVariant, nextSupplier: state.nextSupplier
-          }));
-        } catch (e) {}
+            nextProduct: state.nextProduct, suppliers: suppliers, clientCart: cartData,
+            nextVariant: state.nextVariant, nextSupplier: state.nextSupplier });
+        }
+        try { sessionStorage.setItem(STATE_KEY, payload(sales, state.clientCart)); } catch (e) {
+          try { sessionStorage.setItem(STATE_KEY, payload(stripImgRefData(sales), stripImgRefData(state.clientCart))); } catch (e2) {}
+        }
       }
       function loadState() {
         var raw = null;
@@ -559,6 +567,7 @@
           if (s.clientCart) state.clientCart = s.clientCart;
           if (s.nextVariant) state.nextVariant = s.nextVariant;
           if (s.nextSupplier) state.nextSupplier = s.nextSupplier;
+          sales.forEach(function (sv) { (sv.items || []).forEach(function (it) { if (it.price == null) { var pp = prod(it.pid); if (pp) { it.name = pp.name; it.sku = pp.sku; it.cat = pp.cat; it.price = pp.price; } } }); });
           accounts = DEMO_ACCOUNTS.slice().concat(registeredAccounts);
         } catch (e) {}
       }
@@ -655,9 +664,11 @@
       var SUBVIEWS = {
         "prod-nuevo": { parent: "catalogo", title: "Nuevo producto" },
         "prod-detalle": { parent: "catalogo", title: "Detalle de producto" },
+        "prod-editar": { parent: "catalogo", title: "Editar producto" },
         "mov-nuevo": { parent: "inventario", title: "Registrar movimiento" },
         "cli-nuevo": { parent: "clientes", title: "Nuevo cliente" },
         "cli-detalle": { parent: "clientes", title: "Detalle de cliente" },
+        "cli-editar": { parent: "clientes", title: "Editar cliente" },
         "ped-nuevo": { parent: "pedidos", title: "Nuevo pedido" },
         "ped-detalle": { parent: "pedidos", title: "Detalle de pedido" },
         "db-tabla": { parent: "basedatos", title: "Tabla de la base de datos" },
@@ -791,7 +802,7 @@
          al que pertenece (catálogo, inventario, clientes, pedidos o base
          de datos). El aviso de privacidad y los términos NO están aquí:
          tienen su propia página (privacidad.html / terminos.html). */
-      var IN_PLACE_VIEWS = ["prod-nuevo", "prod-detalle", "mov-nuevo", "cli-nuevo", "cli-detalle", "ped-nuevo", "ped-detalle", "db-tabla", "cli-ped-detalle"];
+      var IN_PLACE_VIEWS = ["prod-nuevo", "prod-detalle", "prod-editar", "mov-nuevo", "cli-nuevo", "cli-detalle", "cli-editar", "ped-nuevo", "ped-detalle", "db-tabla", "cli-ped-detalle"];
 
       /* Clave de la página actual, declarada en <body data-view="..."> */
       function pageKey() { return (document.body && document.body.dataset.view) || ""; }
@@ -814,9 +825,11 @@
         else if (view === "privacidad") v.innerHTML = viewPrivacidad();
         else if (view === "prod-nuevo") v.innerHTML = viewProdNuevo();
         else if (view === "prod-detalle") v.innerHTML = viewProdDetalle();
+        else if (view === "prod-editar") v.innerHTML = viewProdEditar();
         else if (view === "mov-nuevo") { v.innerHTML = viewMovNuevo(); paintMovVariants(); }
         else if (view === "cli-nuevo") v.innerHTML = viewCliNuevo();
         else if (view === "cli-detalle") v.innerHTML = viewCliDetalle();
+        else if (view === "cli-editar") v.innerHTML = viewCliEditar();
         else if (view === "ped-nuevo") { v.innerHTML = viewPedNuevo(); paintPedCart(); }
         else if (view === "ped-detalle") v.innerHTML = viewPedDetalle();
         else if (view === "calendario") v.innerHTML = viewCalendario();
@@ -857,6 +870,10 @@
           else if (state.role !== "admin" && ADMIN_ONLY_VIEWS.indexOf(parentOf(view)) >= 0) {
             setFlash("Tu rol de empleado no permite entrar a ese módulo: solo lo ve la administradora.");
             view = "panel";
+          }
+          else if (state.role !== "admin" && view === "prod-editar") {
+            setFlash("Solo la administradora puede editar productos.");
+            view = "catalogo";
           }
         }
         if (IN_PLACE_VIEWS.indexOf(view) >= 0) {
@@ -1089,7 +1106,7 @@
       }
       function paintCatalogGrid() {
         var q = state.catQuery.trim().toLowerCase();
-        var list = products.filter(function (p) {
+        var list = activeProducts().filter(function (p) {
           return !q || p.name.toLowerCase().indexOf(q) >= 0 || p.sku.toLowerCase().indexOf(q) >= 0;
         });
         $("catalogGrid").innerHTML = list.length ? list.map(function (p) {
@@ -1109,7 +1126,7 @@
         var low = lowVariantList().length;
         return '' +
         '<div class="screen-head"><div><div class="module-tag">Módulo 03 · Inventario</div><h2>Inventario</h2>' +
-        '<p>Existencias de los 15 productos del proyecto. Cuando el stock baja del mínimo se marca en rojo y se genera la alerta de stock bajo: hoy solo el Washi tape flores (2 de un mínimo de 5).</p></div>' +
+        '<p>Existencias de los ' + activeProducts().length + ' productos del catálogo. Cuando el stock baja del mínimo se marca en rojo y se genera la alerta de stock bajo: hoy solo el Washi tape flores (2 de un mínimo de 5).</p></div>' +
         '<div class="actions"><button class="btn primary" onclick="openMovement()">+ Registrar movimiento</button><button class="btn" onclick="exportInventory()">' + ICONS.download + ' Exportar CSV</button></div></div>' +
         (low ? '<div class="demo-note" style="margin-bottom:16px">' + ICONS.alert.replace('class="ic"', 'class="ic" style="vertical-align:-4px;margin-right:6px"') + "<strong>" + low + (low === 1 ? " variante está" : " variantes están") + ' bajo su stock mínimo.</strong> Hay que registrar una entrada o hacer pedido al proveedor.</div>' : "") +
         '<div class="toolbar"><div class="search-box">' + ICONS.search + '<input id="invSearch" type="search" aria-label="Buscar producto o SKU en el inventario" placeholder="Buscar producto o SKU…" value="' + esc(state.invQuery) + '" oninput="state.invQuery=this.value;paintInvTable()" /></div></div>' +
@@ -1121,7 +1138,7 @@
       function paintInvTable() {
         var q = state.invQuery.trim().toLowerCase();
         var list = [];
-        products.forEach(function (p) {
+        activeProducts().forEach(function (p) {
           (p.variants || []).forEach(function (v) {
             if (!q || p.name.toLowerCase().indexOf(q) >= 0 || p.sku.toLowerCase().indexOf(q) >= 0 || v.label.toLowerCase().indexOf(q) >= 0) list.push({ p: p, v: v });
           });
@@ -1189,7 +1206,7 @@
       function paintSales() {
         var list = sales.filter(function (s) { return state.saleFilter === "Todas" || s.status === state.saleFilter; });
         var rows = list.map(function (s) {
-          var detail = s.items.map(function (it) { var p = prod(it.pid); return esc(p ? p.name : "—") + " ×" + it.qty; }).join(", ");
+          var detail = s.items.map(function (it) { return esc(itemName(it)) + " ×" + it.qty; }).join(", ");
           var actions = '<button class="btn small" onclick="openOrderDetail(\'' + s.folio + '\')">Detalle</button>';
           if (s.status !== "Entregado" && s.status !== "Cancelado") actions += ' <button class="btn small primary" onclick="completeSale(\'' + s.folio + '\')">Marcar entregado</button>';
           if (canCancelSale(s)) actions += ' <button class="btn small danger-ghost" onclick="confirmCancelSale(\'' + s.folio + '\')">Cancelar</button>';
@@ -1241,7 +1258,7 @@
           movements.unshift({ date: "Pedido " + folio, pid: p.id, vid: v.vid, kind: "Salida", qty: it.qty, reason: "Pedido " + folio + " entregado", user: currentUserName() });
           if (isLow(p) && !wasLow) newAlerts.push(p.name + " (" + v.label + ")");
         });
-        s.status = "Entregado"; s.etapa = 5; s.stockDeducted = true;
+        s.status = "Entregado"; s.etapa = 5; s.stockDeducted = true; s.fechaEntrega = dateKey(todayDate());
         saveState();
         renderNav();
         if (state.view === "ped-detalle") go("ped-detalle"); else if (state.view === "pedidos") paintSales();
@@ -1263,7 +1280,7 @@
           movements.unshift({ date: "Pedido " + s.folio, fecha: "Pedido " + s.folio, pid: p.id, vid: v.vid, kind: "Salida", qty: it.qty, reason: "Pedido " + s.folio + " entregado", user: currentUserName() });
           if (isLow(p) && !wasLow) newAlerts.push(p.name + " (" + v.label + ")");
         });
-        s.status = "Entregado"; s.etapa = 5; s.stockDeducted = true;
+        s.status = "Entregado"; s.etapa = 5; s.stockDeducted = true; s.fechaEntrega = dateKey(todayDate());
         renderNav(); go("ped-detalle");
         toast(newAlerts.length ? "Pedido " + s.folio + " entregado. Stock bajo: " + newAlerts.join(", ") + " bajó del mínimo." : "Pedido " + s.folio + " entregado e inventario actualizado al entregar.");
         return true;
@@ -1333,10 +1350,10 @@
       /* Gráfica de barras en SVG: un importe por día, con su valor y fecha */
       function barsChart(data) {
         var max = 0; data.forEach(function (d) { if (d.amount > max) max = d.amount; });
-        var W = 640, base = 208, top = 34, slot = W / data.length, bw = 104;
+        var W = 640, base = 208, top = 34, slot = W / Math.max(1, data.length), bw = Math.min(104, Math.max(28, slot * 0.68));
         var parts = '<line x1="16" y1="' + base + '" x2="' + (W - 16) + '" y2="' + base + '" style="stroke:var(--line)" stroke-width="2"></line>';
         data.forEach(function (d, i) {
-          var h = Math.round(d.amount / max * (base - top));
+          var h = max ? Math.round(d.amount / max * (base - top)) : 0;
           var x = Math.round(slot * i + (slot - bw) / 2), y = base - h;
           parts += '<rect x="' + x + '" y="' + y + '" width="' + bw + '" height="' + h + '" rx="6" style="fill:var(--accent)"></rect>' +
             '<text x="' + (x + bw / 2) + '" y="' + (y - 10) + '" text-anchor="middle" style="fill:var(--ink);font-size:17px;font-weight:700">' + fmt(d.amount) + "</text>" +
@@ -1348,9 +1365,9 @@
         var catMap = {}, catOrder = [];
         deliveredSales().forEach(function (s) {
           s.items.forEach(function (it) {
-            var p = prod(it.pid);
-            if (!catMap[p.cat]) { catMap[p.cat] = { units: 0, amount: 0 }; catOrder.push(p.cat); }
-            catMap[p.cat].units += it.qty; catMap[p.cat].amount += it.qty * p.price;
+            var cat = itemCat(it);
+            if (!catMap[cat]) { catMap[cat] = { units: 0, amount: 0 }; catOrder.push(cat); }
+            catMap[cat].units += it.qty; catMap[cat].amount += it.qty * itemPrice(it);
           });
         });
         return { map: catMap, order: catOrder, total: deliveredTotal() };
@@ -1364,10 +1381,11 @@
         return donutChart(catChart, d.total) + '<div class="legend">' + legend + "</div>";
       }
       function viewReportes() {
-        var maxUnits = 0; topProducts.forEach(function (t) { if (t.units > maxUnits) maxUnits = t.units; });
-        var tops = topProducts.map(function (t) {
+        var topsData = topProductsData();
+        var maxUnits = 0; topsData.forEach(function (t) { if (t.units > maxUnits) maxUnits = t.units; });
+        var tops = topsData.map(function (t) {
           var p = prod(t.pid);
-          return '<div class="topbar-row"><span>' + esc(p.name) + ' <span class="mono muted" style="font-size:14px">' + esc(p.sku) + '</span></span><span class="mono">' + t.units + (t.units === 1 ? " unidad · " : " unidades · ") + fmt(t.units * p.price) + '</span><span class="bar"><i style="width:' + Math.round(t.units / maxUnits * 100) + '%"></i></span></div>';
+          return '<div class="topbar-row"><span>' + esc(t.name || p.name) + ' <span class="mono muted" style="font-size:14px">' + esc(t.sku || p.sku) + '</span></span><span class="mono">' + t.units + (t.units === 1 ? " unidad · " : " unidades · ") + fmt(t.amount) + '</span><span class="bar"><i style="width:' + Math.round(t.units / maxUnits * 100) + '%"></i></span></div>';
         }).join("");
         var deliveredRows = deliveredSales().map(function (s) {
           var units = 0; s.items.forEach(function (it) { units += it.qty; });
@@ -1382,15 +1400,11 @@
         var legend = catChart.map(function (d) {
           return '<div class="li"><span class="sw" style="background:' + d.color + '"></span>' + d.label + '<span class="amt">' + fmt(d.amount) + '</span><span class="pct">' + (catTotal ? Math.round(d.amount / catTotal * 100) : 0) + "%</span></div>";
         }).join("");
-        /* Gráfica de ventas por día: totales entregados de cada día con ventas */
-        var dayMap = {}, dayOrder = [];
-        deliveredSales().forEach(function (s) {
-          var k = s.fecha ? fmtFecha(s.fecha) : "";
-          if (!k) return;
-          if (!dayMap[k]) { dayMap[k] = 0; dayOrder.push(k); }
-          dayMap[k] += saleTotal(s);
-        });
-        var dayChart = dayOrder.map(function (k) { return { label: k, amount: dayMap[k] }; });
+        var dayChart = daySalesData();
+        var deliveredFolios = deliveredSales().map(function (s) { return "Pedido " + s.folio; }).join(", ");
+        var reportIntro = deliveredSales().length
+          ? "Reporte calculado desde los pedidos entregados (" + deliveredFolios + "), con las gráficas de ventas por categoría y por día. Al entregar un pedido nuevo, el total, las unidades, los productos más vendidos y la gráfica por día se recalculan. El reporte se puede exportar a CSV, compatible con Excel."
+          : "Todavía no hay pedidos entregados: cuando se entregue el primero, aquí aparecerán sus ventas por categoría y por día. El reporte se puede exportar a CSV, compatible con Excel.";
         var catRows = catOrder.map(function (cat) {
           return "<tr><td class='cell-main'>" + esc(cat) + "</td><td class='num' data-l='Unidades'>" + catMap[cat].units + "</td><td class='num' data-l='Ingresos'>" + fmt(catMap[cat].amount) + "</td></tr>";
         }).join("");
@@ -1402,7 +1416,7 @@
         }).join("");
         return '' +
         '<div class="screen-head"><div><div class="module-tag">Módulo 06 · Reportes</div><h2>Reportes</h2>' +
-        '<p>Reporte de los pedidos entregados del documento del proyecto (#1, #2 y #3), con las gráficas de ventas por categoría y por día. El pedido #4 sigue en producción y no entra en las ventas entregadas. El reporte se puede exportar a CSV, compatible con Excel.</p></div>' +
+        '<p>' + esc(reportIntro) + '</p></div>' +
         '<div class="actions"><button class="btn" onclick="exportSales()">' + ICONS.download + ' Exportar reporte (CSV)</button></div></div>' +
         '<div class="kpis">' +
           '<div class="kpi"><div class="k-label">Ventas entregadas</div><div class="k-value">' + fmt(deliveredTotal()) + '</div><div class="k-sub">' + deliveredSales().map(function (s) { return "Pedido " + s.folio; }).join(" · ") + '</div></div>' +
@@ -1421,7 +1435,7 @@
           (lowRows || '<tr><td class="empty">Ninguna variante está bajo su stock mínimo.</td></tr>') + "</tbody></table></div></div>" +
         "</div>" +
         '<div class="table-card" style="margin-bottom:16px"><table class="rtable"><thead><tr><th>Pedido</th><th>Cliente</th><th>Tipo</th><th class="num">Unidades</th><th class="num">Total</th></tr></thead><tbody>' + deliveredRows + '</tbody></table></div>' +
-        '<div class="card"><h3>Productos más vendidos</h3><p class="card-sub">Unidades e importe de los pedidos entregados · datos del documento</p>' + tops + "</div>";
+        '<div class="card"><h3>Productos más vendidos</h3><p class="card-sub">Unidades e importe calculados desde los pedidos entregados</p>' + (tops || '<p class="muted" style="font-size:14px">Todavía no hay ventas entregadas.</p>') + "</div>";
       }
 
       /* ==================== Exportaciones CSV ==================== */
@@ -1442,13 +1456,13 @@
         lines.push("Unidades vendidas," + deliveredUnits());
         lines.push("");
         lines.push("Producto,SKU,Unidades,Importe (MXN)");
-        topProducts.forEach(function (t) { var p = prod(t.pid); lines.push([p.name, p.sku, t.units, (t.units * p.price).toFixed(2)].map(csvField).join(",")); });
+        topProductsData().forEach(function (t) { lines.push([t.name, t.sku, t.units, t.amount.toFixed(2)].map(csvField).join(",")); });
         downloadCSV("reporte_lumen.csv", lines.join("\n"));
         toast("Reporte descargado en CSV.");
       }
       function exportInventory() {
         var lines = ["SKU,Producto,Precio (MXN),Stock,Stock minimo,Personalizable,Estado"];
-        products.forEach(function (p) { lines.push([p.sku, p.name, p.price.toFixed(2), p.stock, p.min, p.personalizable ? "Si" : "No", p.stock <= 0 ? "Agotado" : (isLow(p) ? "Bajo minimo" : "Correcto")].join(",")); });
+        activeProducts().forEach(function (p) { lines.push([p.sku, p.name, p.price.toFixed(2), p.stock, p.min, p.personalizable ? "Si" : "No", p.stock <= 0 ? "Agotado" : (isLow(p) ? "Bajo minimo" : "Correcto")].join(",")); });
         downloadCSV("inventario_lumen.csv", lines.join("\n"));
         toast("Inventario descargado en CSV.");
       }
@@ -1523,7 +1537,7 @@
       function openSale(preselectClient) {
         state.cart = [];
         state.pedStep = 1;
-        state.pedDraft = { clientId: (preselectClient && clientById(preselectClient)) ? preselectClient : (clients.length ? clients[0].id : 1), type: "Personalizado", anticipo: 0, entrega: "", personalizacion: "", imgRef: "" };
+        state.pedDraft = { clientId: (preselectClient && clientById(preselectClient)) ? preselectClient : (clients.length ? clients[0].id : 1), type: "Personalizado", anticipo: 0, entrega: "", personalizacion: "", imgRef: "", imgRefData: "", imgRefPending: false };
         go("ped-nuevo");
       }
 
@@ -1567,12 +1581,14 @@
 
       /* ==================== INTERFAZ · DETALLE DE PRODUCTO ==================== */
       function viewProdDetalle() {
-        var p = prod(state.detailPid) || products[0];
+        var p = prod(state.detailPid);
+        if (!p || p.deleted) p = activeProducts()[0] || products[0];
         var movs = movements.filter(function (m) { return m.pid === p.id; });
         var status = p.stock <= 0 ? '<span class="pill bad">Agotado</span>' : (isLow(p) ? '<span class="pill bad">Bajo mínimo</span>' : '<span class="pill ok">Correcto</span>');
         return screenHead("Catálogo · Detalle de producto", esc(p.name),
           "Ficha completa del producto con sus datos de catálogo e inventario, y los movimientos registrados en la bitácora.",
-          '<button class="btn primary" onclick="openMovement(' + p.id + ')">Registrar movimiento</button>') +
+          '<button class="btn primary" onclick="openMovement(' + p.id + ')">Registrar movimiento</button>' +
+          (state.role === "admin" ? '<button class="btn" onclick="openProductEdit(' + p.id + ')">Editar producto</button><button class="btn danger-ghost" onclick="confirmDeleteProduct(' + p.id + ')">Eliminar producto</button>' : "")) +
         '<div class="detail-grid">' +
           '<div class="card"><div class="detail-photo">' +
             (p.img ? prodImgTag(p, imgContain(p) ? "contain" : "") : '<div class="tile">' + esc(p.name.charAt(0)) + "</div>") +
@@ -1644,9 +1660,73 @@
         saveState(); toast("Proveedor de " + p.name + " actualizado.");
       }
 
+      function openProductEdit(pid) {
+        if (state.role !== "admin") { toast("Solo la administradora puede editar productos.", true); return; }
+        state.detailPid = pid; go("prod-editar");
+      }
+      function viewProdEditar() {
+        if (state.role !== "admin") return '<div class="empty">Solo la administradora puede editar productos.</div>';
+        var p = prod(state.detailPid);
+        if (!p || p.deleted) return '<div class="empty">Este producto ya no está en el catálogo.</div>';
+        var cats = CATEGORIES.slice();
+        if (cats.indexOf(p.cat) < 0) cats.push(p.cat);
+        var catOpts = cats.map(function (c) { return '<option' + (p.cat === c ? " selected" : "") + ">" + esc(c) + "</option>"; }).join("") + (p.cat === "Otra" ? "" : "<option>Otra</option>");
+        var supOpts = '<option value="">Sin proveedor</option>' + suppliers.map(function (x) { return '<option value="' + x.id + '"' + (p.supplierId === x.id ? " selected" : "") + ">" + esc(x.name) + "</option>"; }).join("");
+        return screenHead("Catálogo · Editar producto", "Editar producto",
+          "Actualiza los datos del producto. Las variantes y sus existencias no cambian; los pedidos ya registrados conservan el nombre y el precio con los que se hicieron.",
+          "") +
+        '<div class="card form-card"><div class="form-error" id="formError"></div>' +
+          '<div class="form-grid">' +
+          '<div class="field"><label for="epName">Nombre del producto</label><input id="epName" type="text" value="' + esc(p.name) + '" /></div>' +
+          '<div class="field"><label for="epSku">SKU</label><input id="epSku" type="text" value="' + esc(p.sku) + '" /></div>' +
+          '<div class="field"><label for="epCat">Categoría</label><select id="epCat">' + catOpts + "</select></div>" +
+          '<div class="field"><label for="epPrice">Precio de venta (MXN)</label><input id="epPrice" type="number" min="1" step="0.5" value="' + p.price + '" /></div>' +
+          '<div class="field"><label for="epPers">¿Se puede personalizar?</label><select id="epPers"><option value="no"' + (p.personalizable ? "" : " selected") + '>No</option><option value="si"' + (p.personalizable ? " selected" : "") + ">Sí</option></select></div>" +
+          '<div class="field"><label for="epSupplier">Proveedor</label><select id="epSupplier">' + supOpts + "</select></div>" +
+          '<div class="field" style="grid-column:1/-1"><label for="epDesc">Descripción</label><textarea id="epDesc" rows="3" style="border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:8px 12px;width:100%">' + esc(p.desc || "") + "</textarea></div>" +
+          '<div class="field"><label for="epImg">Imagen del producto (solo si quieres cambiarla)</label><input id="epImg" type="file" accept="image/*" /></div>' +
+          "</div>" +
+          '<div class="form-foot"><button class="btn" onclick="openProductDetail(' + p.id + ')">Cancelar</button><button class="btn primary" onclick="saveProductEdit(' + p.id + ')">Guardar cambios</button></div></div>';
+      }
+      function saveProductEdit(pid) {
+        var p = prod(pid); if (!p || p.deleted || state.role !== "admin") return;
+        var name = $("epName").value.trim();
+        var sku = $("epSku").value.trim();
+        var price = parseFloat($("epPrice").value);
+        if (!sku || !name || !price || price <= 0) { showError("Escribe el nombre, el SKU y un precio mayor a cero."); return; }
+        for (var i = 0; i < products.length; i++) if (products[i].id !== pid && products[i].sku.toLowerCase() === sku.toLowerCase()) { showError("Ya existe un producto con el SKU " + sku + "."); return; }
+        p.name = name; p.sku = sku; p.cat = $("epCat").value; p.price = price;
+        p.desc = $("epDesc").value.trim();
+        p.personalizable = $("epPers").value === "si";
+        p.supplierId = parseInt($("epSupplier").value, 10) || null;
+        p.alt = name;
+        var f = $("epImg").files && $("epImg").files[0];
+        if (f) p.img = URL.createObjectURL(f);
+        saveState(); renderNav(); openProductDetail(pid);
+        toast("Producto " + name + " actualizado.");
+      }
+      function confirmDeleteProduct(pid) {
+        var p = prod(pid); if (!p || p.deleted || state.role !== "admin") return;
+        var active = sales.filter(function (x) { return x.status !== "Entregado" && x.status !== "Cancelado" && x.items.some(function (it) { return it.pid === pid; }); });
+        var warn = active.length ? "<p style='font-size:14px;color:var(--bad)'><strong>Ojo:</strong> este producto está en " + active.length + (active.length === 1 ? " pedido activo (" : " pedidos activos (") + active.map(function (x) { return x.folio; }).join(", ") + "). Esos pedidos se conservan y se pueden seguir atendiendo, pero el producto ya no se podrá agregar a pedidos nuevos.</p>" : "";
+        openModal(modalHead("Eliminar producto",
+          "El producto saldrá del catálogo, del inventario y de la tienda pública.") +
+          "<p style='font-size:14px;color:var(--ink-2)'>Se eliminará <strong>" + esc(p.name) + "</strong> (" + esc(p.sku) + ") del catálogo. Es un borrado lógico: los pedidos y reportes existentes conservan su nombre y su precio, así que los totales no cambian. Esta acción no se puede deshacer desde la interfaz.</p>" + warn +
+          '<div class="mfoot"><button class="btn" onclick="closeModal()">No, conservarlo</button>' +
+          '<button class="btn primary" style="background:var(--bad);border-color:var(--bad);color:var(--bad-ink)" onclick="deleteProduct(' + pid + ')">Sí, eliminar producto</button></div>');
+      }
+      function deleteProduct(pid) {
+        var p = prod(pid); if (!p || p.deleted || state.role !== "admin") return;
+        p.deleted = true;
+        state.cart = state.cart.filter(function (l) { return l.pid !== pid; });
+        state.clientCart = (state.clientCart || []).filter(function (l) { return l.pid !== pid; });
+        closeModal(); saveState(); renderNav(); go("catalogo");
+        toast("Producto " + p.name + " eliminado del catálogo. Los pedidos y reportes existentes no cambian.");
+      }
+
       /* ==================== INTERFAZ · REGISTRAR MOVIMIENTO (RF05) ==================== */
       function viewMovNuevo() {
-        var prodOpts = products.map(function (p) {
+        var prodOpts = activeProducts().map(function (p) {
           return '<option value="' + p.id + '"' + (state.movPid === p.id ? " selected" : "") + ">" + esc(p.sku) + " · " + esc(p.name) + " — stock " + p.stock + "</option>";
         }).join("");
         return screenHead("Inventario · Registrar movimiento", "Registrar movimiento de inventario",
@@ -1713,13 +1793,47 @@
         toast("Cliente " + name + " registrado.");
       }
 
+      function openClientEdit(cid) { state.detailCid = cid; go("cli-editar"); }
+      function viewCliEditar() {
+        var c = clientById(state.detailCid);
+        if (!c || c.deleted) return '<div class="empty">Este cliente ya no está en el sistema.</div>';
+        var parts = String(c.social || "").split(" · ");
+        var network = parts[0] || "WhatsApp";
+        var handle = parts.slice(1).join(" · ");
+        var nets = ["WhatsApp", "Instagram", "Facebook", "Otra"];
+        if (nets.indexOf(network) < 0) nets.push(network);
+        var netOpts = nets.map(function (n) { return '<option' + (network === n ? " selected" : "") + ">" + esc(n) + "</option>"; }).join("");
+        return screenHead("Clientes · Editar cliente", "Editar datos del cliente",
+          "Actualiza el nombre, el teléfono y la red social de contacto. Su historial de pedidos y sus totales no cambian.",
+          "") +
+        '<div class="card form-card"><div class="form-error" id="formError"></div>' +
+          '<div class="field"><label for="ecName">Nombre completo</label><input id="ecName" type="text" value="' + esc(c.name) + '" /></div>' +
+          '<div class="form-grid">' +
+          '<div class="field"><label for="ecPhone">Teléfono</label><input id="ecPhone" type="tel" value="' + esc(c.phone || "") + '" /></div>' +
+          '<div class="field"><label for="ecSocial">Red social de contacto</label><select id="ecSocial">' + netOpts + "</select></div>" +
+          "</div>" +
+          '<div class="field"><label for="ecHandle">Usuario en la red social (opcional)</label><input id="ecHandle" type="text" placeholder="@usuario" value="' + esc(handle) + '" /></div>' +
+          '<div class="form-foot"><button class="btn" onclick="openClientDetail(' + c.id + ')">Cancelar</button><button class="btn primary" onclick="saveClientEdit(' + c.id + ')">Guardar cambios</button></div></div>';
+      }
+      function saveClientEdit(cid) {
+        var c = clientById(cid); if (!c || c.deleted) return;
+        if (state.role !== "admin" && state.role !== "empleado") return;
+        var name = $("ecName").value.trim(), phone = $("ecPhone").value.trim();
+        if (!name || !phone) { showError("Completa nombre y teléfono para guardar los cambios."); return; }
+        var social = $("ecSocial").value, handle = $("ecHandle").value.trim();
+        c.name = name; c.phone = phone; c.social = social + (handle ? " · " + handle : "");
+        users.forEach(function (u) { if (u.clientId === cid) u.name = name; });
+        saveState(); renderNav(); openClientDetail(cid);
+        toast("Datos de " + name + " actualizados.");
+      }
+
       /* ==================== INTERFAZ · DETALLE DE CLIENTE ==================== */
       function viewCliDetalle() {
         var c = clientById(state.detailCid) || clients[0];
         var displayName = c.deleted ? "Cliente eliminado" : c.name;
         var mine = sales.filter(function (s) { return s.clientId === c.id; });
         var rows = mine.map(function (s) {
-          var detail = s.items.map(function (it) { var p = prod(it.pid); return esc(p ? p.name : "—") + " ×" + it.qty; }).join(", ");
+          var detail = s.items.map(function (it) { return esc(itemName(it)) + " ×" + it.qty; }).join(", ");
           return '<tr><td class="cell-main mono">Pedido ' + s.folio + "</td><td data-l='Productos' style='max-width:240px'>" + detail + "</td><td data-l='Tipo'>" + s.type + "</td><td data-l='Estado'>" + statusPill(s.status) + "</td><td class='num' data-l='Total'>" + fmt(saleTotal(s)) + "</td><td data-l='Acción'><button class='btn small' onclick='openOrderDetail(\"" + s.folio + "\")'>Detalle</button></td></tr>";
         }).join("");
         return screenHead("Clientes · Detalle de cliente", esc(displayName),
@@ -1735,7 +1849,7 @@
             (c.deleted
               ? '<p class="muted" style="margin-top:18px;font-size:14px">Este cliente fue eliminado: se borraron su teléfono y su red social. Sus pedidos se conservan y se muestran como «Cliente eliminado».</p>'
               : '<h3 style="margin-top:18px">Datos del cliente</h3><p class="card-sub">Derechos del aviso de privacidad: descargar una copia de todos sus datos o borrarlos del sistema.</p>' +
-                '<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn small" onclick="downloadClientData(' + c.id + ')">' + ICONS.download + ' Descargar mis datos</button>' +
+                '<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn small" onclick="openClientEdit(' + c.id + ')">Editar datos</button><button class="btn small" onclick="downloadClientData(' + c.id + ')">' + ICONS.download + ' Descargar mis datos</button>' +
                 '<button class="btn small danger-ghost" onclick="confirmDeleteClient(' + c.id + ')">Eliminar cliente</button></div>') + '</div>' +
           '<div class="card"><h3>Historial de pedidos</h3><p class="card-sub">Todos los pedidos de este cliente en el sistema.</p>' +
             '<div class="table-card"><table class="rtable"><thead><tr><th>Pedido</th><th>Productos</th><th>Tipo</th><th>Estado</th><th class="num">Total</th><th></th></tr></thead><tbody>' +
@@ -1781,7 +1895,7 @@
             '<div class="form-foot"><button class="btn" onclick="go(\'pedidos\')">Cancelar</button><button class="btn primary" onclick="pedGoStep(2)">Siguiente: productos →</button></div></div>';
         }
         if (state.pedStep === 2) {
-          var prodOpts = products.map(function (p) {
+          var prodOpts = activeProducts().map(function (p) {
             return '<option value="' + p.id + '">' + esc(p.sku) + " · " + esc(p.name) + " — " + fmt(p.price) + " · stock " + p.stock + "</option>";
           }).join("");
           return head + '<div class="card form-card"><h3>Paso 2 · Productos</h3><p class="card-sub">Agrega los productos del pedido para ' + esc(clientName(d.clientId)) + ". El total se calcula solo.</p>" +
@@ -1800,7 +1914,7 @@
         return head + '<div class="card form-card"><h3>Paso 3 · Personalización y entrega</h3><p class="card-sub">Pedido ' + d.type.toLowerCase() + " para " + esc(clientName(d.clientId)) + ".</p>" +
           (d.type === "Personalizado" ?
             '<div class="field"><label for="pedPers">Personalización</label><textarea id="pedPers" rows="3" placeholder="Describe la personalización: nombre, frase, colores…" style="border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:8px 12px;width:100%">' + esc(d.personalizacion) + "</textarea></div>" +
-            '<div class="field"><label for="pedImgRef">Imagen de referencia</label><input id="pedImgRef" type="file" accept="image/*" onchange="pedImgName(this)" /><span class="muted" id="pedImgName" style="font-size:14px">' + (d.imgRef ? "Archivo: " + esc(d.imgRef) : "La imagen que mande el cliente como referencia del diseño.") + "</span></div>"
+            '<div class="field"><label for="pedImgRef">Imagen de referencia</label><input id="pedImgRef" type="file" accept="image/*" onchange="pedImgName(this)" /><span class="muted" id="pedImgName" style="font-size:14px">' + (d.imgRef ? "Archivo: " + esc(d.imgRef) + (d.imgRefData ? " · miniatura guardada con el pedido." : " · se guardará el nombre del archivo.") : "La imagen que mande el cliente como referencia del diseño; se guarda su nombre y una miniatura reducida.") + "</span></div>"
           : '<div class="field"><label for="pedPers">Notas del pedido (opcional)</label><textarea id="pedPers" rows="2" placeholder="Sin personalización" style="border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:8px 12px;width:100%">' + esc(d.personalizacion) + "</textarea></div>") +
           '<div class="form-grid">' +
           '<div class="field"><label for="pedAnticipo">Anticipo (MXN)</label><input id="pedAnticipo" type="number" min="0" step="1" value="' + (d.anticipo || 0) + '" /></div>' +
@@ -1811,8 +1925,14 @@
       }
       function pedImgName(input) {
         if (input.files && input.files[0]) {
-          state.pedDraft.imgRef = input.files[0].name;
-          $("pedImgName").textContent = "Archivo: " + input.files[0].name;
+          var file = input.files[0], d = state.pedDraft;
+          d.imgRef = file.name; d.imgRefData = ""; d.imgRefPending = true;
+          $("pedImgName").textContent = "Archivo: " + file.name + " · procesando la miniatura…";
+          imgRefThumb(file, function (data) {
+            d.imgRefData = data; d.imgRefPending = false;
+            var label = $("pedImgName");
+            if (label) label.textContent = "Archivo: " + file.name + (data ? " · miniatura guardada con el pedido." : " · solo se guardará el nombre: la imagen no cupo en la sesión.");
+          });
         }
       }
       function paintPedCart() {
@@ -1848,6 +1968,7 @@
         pedGoStep(3);
       }
       function savePedSale() {
+        if (state.pedDraft.imgRefPending) { showError("Espera un momento: la miniatura de la imagen de referencia todavía se está procesando."); return; }
         pedCollect();
         if (!state.cart.length) { showError("El pedido no tiene productos."); return; }
         var d = state.pedDraft;
@@ -1856,7 +1977,7 @@
           if (d.anticipo > total) { showError("El anticipo no puede ser mayor que el total del pedido (" + fmt(total) + ")."); return; }
         }
         var folio = "#" + state.nextOrder++;
-        sales.push({ folio: folio, clientId: d.clientId, type: d.type, status: "Recibido", etapa: 0, anticipo: d.anticipo, entrega: d.entrega || "", personalizacion: d.personalizacion || "", items: state.cart.map(function (l) { return { pid: l.pid, qty: l.qty }; }) });
+        sales.push({ folio: folio, clientId: d.clientId, type: d.type, status: "Recibido", etapa: 0, anticipo: d.anticipo, entrega: d.entrega || "", fecha: dateKey(todayDate()), pagado: false, stockDeducted: false, personalizacion: d.personalizacion || "", imgRef: d.type === "Personalizado" ? (d.imgRef || "") : "", imgRefData: d.type === "Personalizado" ? (d.imgRefData || "") : "", items: state.cart.map(function (l) { var v = findVariant(prod(l.pid), l.vid); return snapshotItem({ pid: l.pid, vid: v ? v.vid : l.vid, qty: l.qty }); }) });
         state.cart = [];
         go("pedidos");
         toast("Pedido " + folio + " registrado en la etapa «Recibido». El inventario se descuenta al entregarlo.");
@@ -1881,7 +2002,7 @@
         }).join("") + (cancelled ? '<div class="tl-item cancelled"><div class="tl-dot">✕</div><div class="tl-body"><strong>Cancelado</strong><span>Pedido cancelado</span></div></div>' : "");
         var rows = s.items.map(function (it) {
           var p = prod(it.pid);
-          return "<tr><td>" + (p && p.img ? '<img class="item-thumb" width="40" height="40" src="' + sitePath(p.img) + '" alt="" />' : "") + esc(p ? p.name : "—") + ' <span class="mono muted" style="font-size:14px">' + esc(p ? p.sku : "") + '</span></td><td class="num">' + it.qty + '</td><td class="num">' + fmt(p ? p.price : 0) + '</td><td class="num">' + fmt((p ? p.price : 0) * it.qty) + "</td></tr>";
+          return "<tr><td>" + (p && p.img && !p.deleted ? '<img class="item-thumb" width="40" height="40" src="' + sitePath(p.img) + '" alt="" />' : "") + esc(itemName(it)) + ' <span class="mono muted" style="font-size:14px">' + esc(itemSku(it)) + '</span></td><td class="num">' + it.qty + '</td><td class="num">' + fmt(itemPrice(it)) + '</td><td class="num">' + fmt(itemPrice(it) * it.qty) + "</td></tr>";
         }).join("");
         var actions = "";
         if (!cancelled && s.status !== "Entregado") {
@@ -1906,7 +2027,7 @@
             '<div class="row"><span class="k">Fecha de entrega</span><span class="v">' + (s.entrega ? esc(s.entrega) : "—") + "</span></div>" +
             '<div class="row"><span class="k">Total</span><span class="v">' + fmt(total) + "</span></div>" +
             "</div>" +
-            (s.personalizacion ? '<h3 style="margin-top:18px">Personalización</h3><p style="margin:6px 0 0;font-size:14px">' + esc(s.personalizacion) + "</p>" : "") +
+            (s.personalizacion ? '<h3 style="margin-top:18px">Personalización</h3><p style="margin:6px 0 0;font-size:14px">' + esc(s.personalizacion) + "</p>" : "") + imgRefHTML(s) +
           "</div>" +
           '<div class="card"><h3>Productos del pedido</h3><p class="card-sub">Artículos incluidos en este pedido.</p>' +
             '<table class="detail-items"><thead><tr><th style="text-align:left">Producto</th><th style="text-align:right">Cant.</th><th style="text-align:right">Precio</th><th style="text-align:right">Importe</th></tr></thead><tbody>' + rows + "</tbody></table>" +
@@ -2199,23 +2320,23 @@
       function dbRows(key) {
         if (key === "categoria") return CATEGORIES.map(function (c, i) { return [i + 1, c, "—"]; });
         if (key === "proveedor") return suppliers.map(function (s) { return [s.id, s.name, s.phone || "—", s.email || "—"]; });
-        if (key === "producto") return products.map(function (p) {
+        if (key === "producto") return activeProducts().map(function (p) {
           var catId = CATEGORIES.indexOf(p.cat) + 1;
           return [p.id, catId > 0 ? catId : "—", p.supplierId || "—", p.name, p.desc || "—", p.sku, fmt(p.price), p.img || "—", p.personalizable ? "true" : "false"];
         });
         if (key === "variante_producto") {
           var rows = [];
-          products.forEach(function (p) { (p.variants || []).forEach(function (v) { rows.push([v.vid, p.id, "—", v.label === "Única" ? "—" : v.label, v.stock, v.min]); }); });
+          activeProducts().forEach(function (p) { (p.variants || []).forEach(function (v) { rows.push([v.vid, p.id, "—", v.label === "Única" ? "—" : v.label, v.stock, v.min]); }); });
           return rows;
         }
         if (key === "cliente") return clients.map(function (c) { return [c.id, c.name, c.phone || "—", c.social || "—"]; });
         if (key === "usuario") return users.map(function (u, i) { return [i + 1, u.name, u.email, "••••••••", String(u.rol).toLowerCase(), u.clientId || "—"]; });
         if (key === "venta") return sales.map(function (s) {
-          return [s.folio.replace("#", ""), s.clientId, 1, s.type.toLowerCase(), dbEstadoVenta(s.status), s.personalizacion || "—", "—", s.entrega || "—", fmt(s.anticipo || 0), fmt(saleTotal(s)), s.pagado ? "true" : "false", s.metodoPago || "—", s.fecha ? fmtFecha(s.fecha) : "—"];
+          return [s.folio.replace("#", ""), s.clientId, 1, s.type.toLowerCase(), dbEstadoVenta(s.status), s.personalizacion || "—", s.imgRef || "—", s.entrega || "—", fmt(s.anticipo || 0), fmt(saleTotal(s)), s.pagado ? "true" : "false", s.metodoPago || "—", s.fecha ? fmtFecha(s.fecha) : "—"];
         });
         if (key === "detalle_venta") {
           var rows = [], n = 0;
-          sales.forEach(function (s) { s.items.forEach(function (it) { var p = prod(it.pid); n++; rows.push([n, s.folio.replace("#", ""), it.vid || it.pid, it.qty, fmt(p ? p.price : 0)]); }); });
+          sales.forEach(function (s) { s.items.forEach(function (it) { var p = prod(it.pid); n++; rows.push([n, s.folio.replace("#", ""), it.vid || it.pid, it.qty, fmt(itemPrice(it))]); }); });
           return rows;
         }
         if (key === "movimiento_inventario") return movements.map(function (m, i) {
@@ -2248,7 +2369,7 @@
         }).join("");
         return '' +
         '<div class="screen-head"><div><div class="module-tag">Módulo 10 · Base de datos</div><h2>Base de datos</h2>' +
-        '<p>El esquema MySQL del proyecto (el de la Fase 2), en vista de solo lectura y solo para la administradora: las 10 tablas con su número de columnas y de filas. Al abrir una tabla se ven sus columnas, con tipo y clave, y sus filas con los datos registrados: 15 productos, 2 clientes, 4 pedidos y sus movimientos.</p></div></div>' +
+        '<p>El esquema MySQL del proyecto (el de la Fase 2), en vista de solo lectura y solo para la administradora: las 10 tablas con su número de columnas y de filas. Al abrir una tabla se ven sus columnas, con tipo y clave, y sus filas con los datos registrados: ' + activeProducts().length + ' productos, ' + clients.filter(function (c) { return !c.deleted; }).length + ' clientes, ' + sales.length + ' pedidos y sus movimientos.</p></div></div>' +
         '<div class="kpis" style="grid-template-columns:repeat(3,1fr)">' +
           '<div class="kpi"><div class="k-label">Tablas</div><div class="k-value">' + DB_TABLES.length + '</div><div class="k-sub">Tablas del esquema de Lumen</div></div>' +
           '<div class="kpi"><div class="k-label">Columnas en total</div><div class="k-value">' + totalCols + '</div><div class="k-sub">Sumando las columnas de las 10 tablas</div></div>' +
@@ -2337,7 +2458,7 @@
           return '<button class="chip' + (HOME_FILTER === c ? " on" : "") + '" onclick="setHomeFilter(\'' + c + '\')">' + c + "</button>";
         }).join("");
         var q = (state.homeQuery || "").trim().toLowerCase();
-        var list = products.filter(function (p) {
+        var list = activeProducts().filter(function (p) {
           if (HOME_FILTER !== "Todos" && p.cat !== HOME_FILTER) return false;
           if (!q) return true;
           return p.name.toLowerCase().indexOf(q) >= 0 || p.sku.toLowerCase().indexOf(q) >= 0 ||
@@ -2353,7 +2474,7 @@
         var q = (state.homeQuery || "").trim().toLowerCase();
         wrap.innerHTML = MODEL_GROUPS.map(function (g) {
           var ids = g.ids.filter(function (id) {
-            var p = prod(id); if (!p) return false;
+            var p = prod(id); if (!p || p.deleted) return false;
             if (!q) return true;
             return p.name.toLowerCase().indexOf(q) >= 0 || p.sku.toLowerCase().indexOf(q) >= 0 || (p.desc || "").toLowerCase().indexOf(q) >= 0;
           });
@@ -2456,7 +2577,7 @@
         var rows = daySales.map(function (s) {
           return '<tr><td class="cell-main mono">Pedido ' + s.folio + '</td>' +
             (showClient === false ? "" : "<td data-l='Cliente'>" + esc(clientName(s.clientId)) + "</td>") +
-            "<td data-l='Productos'>" + s.items.map(function (it) { var p = prod(it.pid); return esc(p ? p.name : "—") + " ×" + it.qty; }).join(", ") + "</td><td data-l='Estado'>" + statusPill(s.status) + "</td><td data-l='Total' class='num'>" + fmt(saleTotal(s)) + "</td><td data-l='Acción'><button class='btn small' onclick='openSaleDetail(\"" + s.folio + "\")'>Detalle</button></td></tr>";
+            "<td data-l='Productos'>" + s.items.map(function (it) { return esc(itemName(it)) + " ×" + it.qty; }).join(", ") + "</td><td data-l='Estado'>" + statusPill(s.status) + "</td><td data-l='Total' class='num'>" + fmt(saleTotal(s)) + "</td><td data-l='Acción'><button class='btn small' onclick='openSaleDetail(\"" + s.folio + "\")'>Detalle</button></td></tr>";
         }).join("");
         return '<h3 style="font-size:16px;margin:18px 0 10px">Pedidos del ' + fmtDMY(d) + '</h3>' +
           '<div class="table-card"><table class="rtable"><thead><tr><th>Pedido</th>' + (showClient === false ? "" : "<th>Cliente</th>") + '<th>Productos</th><th>Estado</th><th class="num">Total</th><th></th></tr></thead><tbody>' + rows + "</tbody></table></div>";
@@ -2507,7 +2628,7 @@
         var currentCard = cur ?
           '<div class="card"><h3>Tu pedido en curso</h3><p class="card-sub">Pedido ' + cur.folio + ' · ' + esc(cur.status) + (due ? ' · llega aprox. el ' + fmtDMY(due) : "") + ' · Total ' + fmt(saleTotal(cur)) + '</p><div class="timeline order-timeline">' + timelineItemsHTML(cur) + '</div><div style="margin-top:12px"><button class="btn small" onclick=\'openClienteOrderDetail("' + cur.folio + '")\'>Ver mi pedido</button></div></div>' :
           '<div class="card"><h3>Tu pedido en curso</h3><p class="card-sub">Sin pedidos en curso: cuando pidas algo, aquí verás en qué etapa va.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn primary" href="' + sitePath("paginas/cliente/cliente-personalizar.html") + '">Personalizar un producto</a><a class="btn" href="' + sitePath("paginas/publicas/productos.html") + '">Ver catálogo</a></div></div>';
-        var featuredList = sortByFavCats(products).slice(0, 4);
+        var featuredList = sortByFavCats(activeProducts()).slice(0, 4);
         var featured = '<div class="card"><h3>Productos destacados</h3><p class="card-sub">' + (getPrefs().favCats.length ? "Para ti, según tus categorías favoritas." : "Lo más pedido en Lumen.") + '</p><div class="featured">' + featuredList.map(function (p) { return prodCardHTML(p); }).join("") + "</div></div>";
         return clientPageHTML("cliente-panel", "Mi panel", '' +
         '<div class="panel-band panel-cliente"><div><span class="panel-role">Mi cuenta · Cliente</span><h2>Hola, ' + esc(c ? c.name.split(" ")[0] : "cliente") + '</h2>' +
@@ -2524,7 +2645,7 @@
       function viewClientePedidos() {
         var mine = mySales().slice().reverse();
         var rows = mine.map(function (s) {
-          var detail = s.items.map(function (it) { var p = prod(it.pid); return esc(p ? p.name : "—") + " ×" + it.qty; }).join(", ");
+          var detail = s.items.map(function (it) { return esc(itemName(it)) + " ×" + it.qty; }).join(", ");
           var pay = "";
           if (!s.pagado && s.status !== "Cancelado") pay = ' <button class="btn small primary" onclick="openClientPay(\'' + s.folio + '\')">Pagar</button>';
           var payPill = s.status === "Cancelado" ? '<span class="pill flat">—</span>' : (s.pagado ? '<span class="pill ok">Pagado</span>' : '<span class="pill warn">Pendiente de pago</span>');
@@ -2555,7 +2676,7 @@
         var total = 0, units = 0;
         mine.forEach(function (s) { total += saleTotal(s); s.items.forEach(function (it) { units += it.qty; }); });
         var rows = mine.map(function (s) {
-          var detail = s.items.map(function (it) { var p = prod(it.pid); return esc(p ? p.name : "—") + " ×" + it.qty; }).join(", ");
+          var detail = s.items.map(function (it) { return esc(itemName(it)) + " ×" + it.qty; }).join(", ");
           var due = saleDueDate(s);
           return '<tr><td class="cell-main mono">Pedido ' + s.folio + "</td>" +
             "<td data-l='Fecha'>" + (s.fecha ? fmtFecha(s.fecha) : (due ? fmtDMY(due) : "—")) + "</td>" +
@@ -2621,7 +2742,7 @@
          son datos de ejemplo (correos .example). */
       function viewProveedores() {
         var rows = suppliers.map(function (s) {
-          var prods = products.filter(function (p) { return p.supplierId === s.id; });
+          var prods = activeProducts().filter(function (p) { return p.supplierId === s.id; });
           return '<tr><td class="cell-main">' + esc(s.name) + '</td><td data-l="Teléfono">' + esc(s.phone || "—") + '</td><td data-l="Correo">' + esc(s.email || "—") + '</td><td data-l="Productos">' + (prods.length ? prods.map(function (p) { return esc(p.sku); }).join(", ") : "—") + '</td><td data-l="Acciones"><div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end"><button class="btn small" onclick="editSupplier(' + s.id + ')">Editar</button><button class="btn small danger-ghost" onclick="confirmDeleteSupplier(' + s.id + ')">Eliminar</button></div></td></tr>';
         }).join("");
         return '' +
@@ -2670,7 +2791,7 @@
       }
       function confirmDeleteSupplier(id) {
         var s = supplierById(id); if (!s) return;
-        var n = products.filter(function (p) { return p.supplierId === id; }).length;
+        var n = activeProducts().filter(function (p) { return p.supplierId === id; }).length;
         openModal(modalHead("Eliminar proveedor", "Se eliminará el proveedor del sistema.") +
           "<p style='font-size:14px;color:var(--ink-2)'>Se eliminará a <strong>" + esc(s.name) + "</strong>" + (n ? " (surtía " + n + (n === 1 ? " producto" : " productos") + "; esos productos quedarán sin proveedor)." : ".") + " Esta acción no se puede deshacer.</p>" +
           '<div class="mfoot"><button class="btn" onclick="closeModal()">No, conservarlo</button>' +
@@ -2700,7 +2821,7 @@
         var tl = timelineItemsHTML(s);
         var rows = s.items.map(function (it) {
           var p = prod(it.pid);
-          return "<tr><td>" + (p && p.img ? '<img class="item-thumb" width="40" height="40" src="' + sitePath(p.img) + '" alt="" />' : "") + esc(p ? p.name : "—") + ' <span class="mono muted" style="font-size:14px">' + esc(p ? p.sku : "") + '</span></td><td class="num">' + it.qty + '</td><td class="num">' + fmt(p ? p.price : 0) + '</td><td class="num">' + fmt((p ? p.price : 0) * it.qty) + "</td></tr>";
+          return "<tr><td>" + (p && p.img && !p.deleted ? '<img class="item-thumb" width="40" height="40" src="' + sitePath(p.img) + '" alt="" />' : "") + esc(itemName(it)) + ' <span class="mono muted" style="font-size:14px">' + esc(itemSku(it)) + '</span></td><td class="num">' + it.qty + '</td><td class="num">' + fmt(itemPrice(it)) + '</td><td class="num">' + fmt(itemPrice(it) * it.qty) + "</td></tr>";
         }).join("");
         var saldo = total - (s.anticipo || 0);
         var payBtn = (!s.pagado && !cancelled) ? '<button class="btn primary" onclick="openClientPay(\'' + s.folio + '\')">Pagar ' + fmt(saldo) + "</button>" : "";
@@ -2723,7 +2844,7 @@
             '<div class="row"><span class="k">Contacto preferido</span><span class="v">' + esc(s.contacto || "—") + "</span></div>" +
             '<div class="row"><span class="k">Total</span><span class="v">' + fmt(total) + "</span></div>" +
             "</div>" +
-            (s.personalizacion ? '<h3 style="margin-top:18px">Personalización</h3><p style="margin:6px 0 0;font-size:14px">' + esc(s.personalizacion) + "</p>" : "") +
+            (s.personalizacion ? '<h3 style="margin-top:18px">Personalización</h3><p style="margin:6px 0 0;font-size:14px">' + esc(s.personalizacion) + "</p>" : "") + imgRefHTML(s) +
           "</div>" +
           '<div class="card"><h3>Productos del pedido</h3><p class="card-sub">Artículos incluidos en este pedido.</p>' +
             '<table class="detail-items"><thead><tr><th style="text-align:left">Producto</th><th style="text-align:right">Cant.</th><th style="text-align:right">Precio</th><th style="text-align:right">Importe</th></tr></thead><tbody>' + rows + "</tbody></table>" +
@@ -2784,7 +2905,7 @@
          Vista previa de cómo se vería el producto con la personalización
          puesta en su lugar (texto y/o foto subida), con el tiempo estimado
          de entrega y el botón para pedirlo. */
-      function persProduct() { return prod(state.persPid) || products[0]; }
+      function persProduct() { var p = prod(state.persPid); return (p && !p.deleted) ? p : (activeProducts()[0] || products[0]); }
       function persIsPersonalized() {
         var p = persProduct();
         return p.personalizable && (state.persText.trim() !== "" || state.persImg !== null);
@@ -2801,9 +2922,16 @@
       function setPersText(v) { state.persText = v; paintPersPreview(); }
       function persImgFile(input) {
         if (input.files && input.files[0]) {
+          var file = input.files[0];
           if (state.persImg) { try { URL.revokeObjectURL(state.persImg); } catch (e) {} }
-          state.persImg = URL.createObjectURL(input.files[0]);
-          var n = $("persImgName"); if (n) n.textContent = "Foto: " + input.files[0].name;
+          state.persImg = URL.createObjectURL(file);
+          state.persImgName = file.name; state.persImgData = ""; state.persImgPending = true;
+          var n = $("persImgName"); if (n) n.textContent = "Foto: " + file.name + " · procesando la miniatura…";
+          imgRefThumb(file, function (data) {
+            state.persImgData = data; state.persImgPending = false;
+            var label = $("persImgName");
+            if (label) label.textContent = "Foto: " + file.name + (data ? " · miniatura guardada con tu pedido." : " · solo se guardará el nombre: la imagen no cupo en la sesión.");
+          });
           paintPersPreview();
         }
       }
@@ -2860,7 +2988,7 @@
       }
       function viewClientePersonalizar() {
         var p = persProduct();
-        var prodOpts = products.map(function (x) {
+        var prodOpts = activeProducts().map(function (x) {
           return '<option value="' + x.id + '"' + (x.id === p.id ? " selected" : "") + ">" + esc(x.sku) + " · " + esc(x.name) + " — " + fmt(x.price) + (x.personalizable ? " · Personalizable" : "") + "</option>";
         }).join("");
         var canPers = p.personalizable;
@@ -2890,17 +3018,18 @@
          personalización se suma al carrito y se va al carrito para
          confirmar el pedido (ahí se crea UN solo pedido en Recibido). */
       function clientOrder() {
+        if (state.persImgPending) { showError("Espera un momento: la miniatura de tu foto todavía se está procesando."); return; }
         var p = persProduct();
         var personalized = persIsPersonalized();
         var qty = Math.max(1, state.persQty || 1);
         var vid = state.persVid || ((p.variants || [])[0] || {}).vid;
         var pers = null;
         if (personalized) {
-          pers = { text: state.persText.trim(), pos: persPosLabel(), hasImg: !!state.persImg };
+          pers = { text: state.persText.trim(), pos: persPosLabel(), hasImg: !!state.persImg, imgRef: state.persImgName || "", imgRefData: state.persImgData || "" };
         }
         if (!cartAdd(p.id, vid, qty, pers)) return;
         if (state.persImg) { try { URL.revokeObjectURL(state.persImg); } catch (e) {} }
-        state.persText = ""; state.persImg = null; state.persQty = 1;
+        state.persText = ""; state.persImg = null; state.persImgName = ""; state.persImgData = ""; state.persQty = 1;
         window.location.href = sitePath("paginas/cliente/carrito.html");
       }
       function viewClienteCuenta() {
@@ -3257,6 +3386,69 @@
         });
       }
 
+
+      var IMG_REF_MAX_PX = 320, IMG_REF_MAX_CHARS = 180000, IMG_REF_MAX_BYTES = 15 * 1024 * 1024;
+      function imgRefThumb(file, done) {
+        if (!file || !/^image\//.test(file.type || "") || file.size > IMG_REF_MAX_BYTES) { done(""); return; }
+        var url = null, finished = false;
+        function finish(data) { if (finished) return; finished = true; if (url) { try { URL.revokeObjectURL(url); } catch (e) {} } done(data || ""); }
+        var timer = setTimeout(function () { finish(""); }, 8000);
+        try {
+          url = URL.createObjectURL(file);
+          var img = new Image();
+          img.onload = function () {
+            clearTimeout(timer);
+            try {
+              var w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+              var scale = Math.min(1, IMG_REF_MAX_PX / Math.max(w, h, 1));
+              var canvas = document.createElement("canvas");
+              canvas.width = Math.max(1, Math.round(w * scale));
+              canvas.height = Math.max(1, Math.round(h * scale));
+              var ctx = canvas.getContext("2d");
+              ctx.fillStyle = "#ffffff";
+              ctx.fillRect(0, 0, canvas.width, canvas.height);
+              ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+              var data = canvas.toDataURL("image/jpeg", 0.72);
+              finish(data.length <= IMG_REF_MAX_CHARS ? data : "");
+            } catch (e) { finish(""); }
+          };
+          img.onerror = function () { clearTimeout(timer); finish(""); };
+          img.src = url;
+        } catch (e) { clearTimeout(timer); finish(""); }
+      }
+      function imgRefHTML(s) {
+        if (!s || (!s.imgRef && !s.imgRefData)) return "";
+        var html = '<h3 style="margin-top:18px">Imagen de referencia</h3>';
+        if (s.imgRefData) html += '<img src="' + esc(s.imgRefData) + '" alt="Imagen de referencia del pedido" style="display:block;max-width:320px;width:100%;height:auto;border-radius:8px;margin-top:8px" />';
+        if (s.imgRef) html += '<p style="margin:6px 0 0;font-size:14px">Archivo: ' + esc(s.imgRef) + "</p>";
+        if (s.imgRef && !s.imgRefData) html += '<p class="muted" style="margin:4px 0 0;font-size:14px">Se guardó el nombre del archivo; la miniatura no cupo en el almacenamiento de la sesión.</p>';
+        return html;
+      }
+      function stripImgRefData(list) {
+        return (list || []).map(function (item) {
+          var copy = {}; for (var k in item) copy[k] = item[k];
+          if (copy.imgRefData) copy.imgRefData = "";
+          if (copy.pers && copy.pers.imgRefData) { var pers = {}; for (var j in copy.pers) pers[j] = copy.pers[j]; pers.imgRefData = ""; copy.pers = pers; }
+          return copy;
+        });
+      }
+      function saleReportDate(s) {
+        if (s.fechaEntrega) { var d = parseISODate(s.fechaEntrega); if (d) return d; }
+        if (s.fecha) { var f = parseISODate(s.fecha); if (f) return f; }
+        if (s.entrega) { var e = parseDMY(s.entrega); if (e) return e; }
+        return null;
+      }
+      function daySalesData() {
+        var map = {}, order = [];
+        deliveredSales().forEach(function (s) {
+          var d = saleReportDate(s); if (!d) return;
+          var k = dateKey(d);
+          if (!map[k]) { map[k] = { key: k, label: fmtDMY(d), amount: 0 }; order.push(map[k]); }
+          map[k].amount += saleTotal(s);
+        });
+        return order.sort(function (a, b) { return a.key < b.key ? -1 : (a.key > b.key ? 1 : 0); });
+      }
+
       /* ==================== Arranque por página ====================
          Cada página declara su vista en <body data-view="...">. Al cargar,
          app.js lee esa vista y: en páginas públicas pinta su contenido;
@@ -3408,8 +3600,8 @@
            vengan vacíos. El Aviso de privacidad se pinta en #view
            (su HTML no trae el texto en el archivo). */
         if (PUBLIC_VIEWS.indexOf(view) >= 0) {
-          if (!$("homeProductGrid") || !$("homeProductGrid").children.length || getPrefs().favCats.length) paintHomeProducts();
-          if (!$("homeModelos") || !$("homeModelos").children.length) paintHomeModelos();
+          if ($("homeProductGrid")) paintHomeProducts();
+          if ($("homeModelos")) paintHomeModelos();
           if (view === "privacidad") { var pv = $("view"); if (pv) pv.innerHTML = viewPrivacidad(); }
           paintFavStates();
           if (view === "cumplimiento") paintHomeCumplimiento();
@@ -3496,7 +3688,7 @@
             if (pending.newSale) {
               state.cart = [];
               state.pedStep = 1;
-              state.pedDraft = { clientId: (pending.pedClient && clientById(pending.pedClient)) ? pending.pedClient : (clients.length ? clients[0].id : 1), type: pending.pedType || "Personalizado", anticipo: 0, entrega: "", personalizacion: "", imgRef: "" };
+              state.pedDraft = { clientId: (pending.pedClient && clientById(pending.pedClient)) ? pending.pedClient : (clients.length ? clients[0].id : 1), type: pending.pedType || "Personalizado", anticipo: 0, entrega: "", personalizacion: "", imgRef: "", imgRefData: "", imgRefPending: false };
             } else if (pending.pedStep) { state.pedStep = pending.pedStep; }
             renderView(pending.view);
             renderNav();

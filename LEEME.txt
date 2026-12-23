@@ -183,6 +183,19 @@ CARRITO Y PEDIDOS (CLIENTE)
   cliente: fecha, productos, cantidades, total y estado. Los pedidos
   en curso se ven en Mis pedidos.
 
+PRODUCTOS Y CLIENTES (EDITAR Y ELIMINAR)
+-----------------------------------------
+- Desde el detalle de un producto, solo la administradora puede
+  Editar producto (nombre, SKU, categoría, precio, descripción,
+  personalizable, proveedor e imagen) o Eliminar producto. La
+  eliminación es lógica: el producto sale del catálogo, el
+  inventario y la tienda pública, pero los pedidos y reportes
+  existentes conservan su nombre y su precio, así que los totales
+  no cambian. Si está en pedidos activos, la confirmación avisa.
+- Desde la ficha de un cliente, la administradora y el empleado
+  pueden Editar datos (nombre, teléfono y red social). El historial
+  de pedidos y los totales no cambian.
+
 PROVEEDORES Y VARIANTES (SOLO ADMINISTRADORA)
 ----------------------------------------------
 - Proveedores (3 de ejemplo): Papelería Mayorista del Centro,
